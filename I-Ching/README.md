@@ -1,5 +1,5 @@
 
-# About This App: The Book of Changes & Binary Yin-Yang
+# About This App: The Book of Changes & Binary Yin-Yang Light 
 
 ## Where Ancient Wisdom Meets Additive Light
 Over 4,000 years ago, the legendary sage **Fu Xi** mapped the rhythms of nature using two simple states: broken **Yin** (`0`, off) and unbroken **Yang** (`1`, on). Centuries later, mathematician **Gottfried Wilhelm Leibniz** saw Fu Xi’s 64 hexagrams and recognized the exact 6-bit binary code that powers modern computing today.
