@@ -1,5 +1,5 @@
 # I-Ching 易經
-## The Book Of Change & Binary Light
+# The Book Of Change & Binary Light
 ### About This App
 
 ## Where Ancient Wisdom Meets Additive Light
