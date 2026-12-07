@@ -8,7 +8,7 @@
 body{background:#141414;color:#eee;font-family:system-ui,-apple-system,sans-serif;display:flex;flex-direction:column;align-items:center;padding:1.1rem 1rem 1.5rem;gap:0.8rem;margin:0}
   
   /* Top-right Info Button */
-  .info-btn{position:fixed;top:0.85rem;right:0.85rem;width:30px;height:30px;border-radius:50%;background:#222;color:#aaa;border:1px solid #444;font-size:0.95rem;font-weight:600;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:10;transition:all 0.2s ease}
+  .info-btn{position:fixed;top:0.85rem;right:0.85rem;width:30px;height:30px;border-radius:50%;background:#222;color:#aaa;border:1px solid #444;font-size:0.95rem;font-weight:600;display:flex;align-items:center;justify-content:center;cursor:pointer}
   .info-btn:hover{color:#fff;border-color:#777;background:#2e2e2e}
 
   /* Controls & Dropdowns */
@@ -16,7 +16,7 @@ body{background:#141414;color:#eee;font-family:system-ui,-apple-system,sans-seri
   .picker-row{display:flex;gap:0.5rem;width:100%}
   select{flex:1;min-width:0;background:#222;color:#eee;border:1px solid #444;border-radius:8px;padding:0.55rem 0.75rem;font-size:0.92rem;cursor:pointer}
   select:focus{outline:none;border-color:#666}
-  .icon-btn{width:44px;flex-shrink:0;background:#2c2c2c;color:#fff;border:1px solid #555;border-radius:8px;font-size:1.05rem;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background 0.15s,border-color 0.15s}
+  .icon-btn{width:44px;flex-shrink:0;background:#2c2c2c;color:#fff;border:1px solid #555;border-radius:8px;font-size:1.05rem;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background 0.2s,border-color 0.2s}
   .icon-btn:hover{background:#3a3a3a;border-color:#777}
   .info-circle{width:20px;height:20px;border-radius:50%;border:1.5px solid #bbb;color:#ddd;font-size:0.78rem;font-weight:700;display:inline-flex;align-items:center;justify-content:center;line-height:1}
   .icon-btn:hover .info-circle{border-color:#fff;color:#fff}
@@ -25,11 +25,13 @@ body{background:#141414;color:#eee;font-family:system-ui,-apple-system,sans-seri
   .card{display:flex;flex-direction:column;gap:0.4rem;background:#222;padding:0.8rem 1.1rem;border-radius:8px;width:100%;max-width:340px;box-sizing:border-box}
   .line-row{display:flex;align-items:center;gap:0.75rem;user-select:none;padding:2px 0}
   .line-main{display:flex;align-items:center;gap:0.8rem;flex:1;cursor:pointer}
+  .line-main.locked{cursor:default}
   .line-graphic{display:flex;justify-content:space-between;align-items:center;width:90px;height:16px;flex-shrink:0}
   .line-solid{width:100%;height:12px;background:currentColor}
   .line-seg{width:41%;height:12px;background:currentColor}
-  .move-mark{width:28px;height:24px;display:flex;align-items:center;justify-content:center;border-radius:6px;border:1px solid #3a3a3a;font-family:monospace;font-size:1rem;font-weight:bold;cursor:pointer;color:#666}
+  .move-mark{width:28px;height:24px;display:flex;align-items:center;justify-content:center;border-radius:6px;border:1px solid #3a3a3a;font-family:monospace;font-size:1rem;font-weight:bold;cursor:pointer}
   .move-mark.active{border-color:#fa3;color:#fa3;background:#2e2618}
+  .move-mark.hidden{visibility:hidden;pointer-events:none}
   .divider{border-top:1px dashed #444;margin:0.2rem 0}
 
   /* Segmented Pill Toggle (Primary | Inner Core) */
@@ -44,13 +46,13 @@ body{background:#141414;color:#eee;font-family:system-ui,-apple-system,sans-seri
 
   /* Readout & Reading Text */
   .tri-box{text-align:center;font-size:0.95rem}
-  .core-badge{display:inline-block;font-size:0.72rem;text-transform:uppercase;letter-spacing:0.06em;color:#fa3;background:#2e2618;border:1px solid #554222;padding:2px 8px;border-radius:999px;margin-bottom:0.4rem}
+  .core-badge{display:inline-block;font-size:0.72rem;text-transform:uppercase;letter-spacing:0.06em;color:#fa3;background:#2e2618;border:1px solid #554222;padding:2px 8px;border-radius:999px;margin-bottom:0.35rem}
   .hex-notes{font-size:0.9rem;line-height:1.45;color:#ccc;transition:opacity 0.2s ease}
   .hex-notes h3{margin:0 0 0.3rem;font-size:1rem;color:#fff}
   .trans-tag{color:#fa3;font-size:0.85rem;font-weight:600;margin-top:0.6rem;padding-top:0.6rem;border-top:1px solid #333}
 
   /* Blurred Backdrop About Modal */
-  .modal-backdrop{position:fixed;inset:0;background:rgba(10,10,10,0.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:1rem;z-index:50;opacity:0;transition:opacity 0.25s ease}
+  .modal-backdrop{position:fixed;inset:0;background:rgba(10,10,10,0.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:1rem;box-sizing:border-box;opacity:0;transition:opacity 0.25s ease;z-index:10}
   .modal-backdrop.open{display:flex;opacity:1}
   .modal-card{background:#1c1c1c;border:1px solid #3d3d3d;border-radius:12px;width:100%;max-width:460px;max-height:82vh;display:flex;flex-direction:column;box-shadow:0 16px 40px rgba(0,0,0,0.65)}
   .modal-header{display:flex;justify-content:space-between;align-items:center;padding:0.9rem 1.1rem;border-bottom:1px solid #333}
@@ -133,430 +135,108 @@ body{background:#141414;color:#eee;font-family:system-ui,-apple-system,sans-seri
       </div>
       <div class="modal-body" id="about-content">
         <h4>A Spontaneous Discovery Across Centuries</h4>
-        <p>Over 4,000 years ago, the legendary sage Fu Xi organized the rhythms of nature using two fundamental states: broken Yin (<b>0</b>, off) and unbroken Yang (<b>1</b>, on). In the 11th century, philosopher Shao Yong arranged Fu Xi’s 64 six-line figures into a circle and an 8&times;8 grid—an arrangement that later astonished mathematician Gottfried Wilhelm Leibniz in 1701 when he recognized it as the exact 6-bit binary arithmetic that powers modern computing today.</p>
+        <p>Over 4,000 years ago, the legendary sage Fu Xi organized the rhythms of nature using two fundamental states: broken Yin (<b>0</b>, off) and unbroken Yang (<b>1</b>, on). In the 11th century[...]</p>
 
         <h4>From Trigrams to Additive Light</h4>
-        <p>Each hexagram in the <i>I Ching</i> is composed of two 3-line trigrams—an inner (lower) state and an outer (upper) state. When you map the three lines of a trigram directly to the three primary channels of additive light (<b>Bottom = Red</b>, <b>Middle = Green</b>, <b>Top = Blue</b>), an extraordinary symmetry emerges naturally from the ancient structure:</p>
+        <p>Each hexagram in the <i>I Ching</i> is composed of two 3-line trigrams—an inner (lower) state and an outer (upper) state. When you map the three lines of a trigram directly to the three primary light channels:</p>
         <ul style="padding-left:1.15rem;margin:0 0 0.85rem;display:flex;flex-direction:column;gap:0.45rem">
           <li><b>The Parents (Pure Extremes):</b> Earth (<code>000</code>) is <b>Black</b> (pure receptivity and stillness), while Heaven (<code>111</code>) is <b>White</b> (full-spectrum creative light).</li>
-          <li><b>The Three Sons (Primary Colors — RGB):</b> The three single-Yang trigrams—Thunder (<code>100</code>), Water (<code>010</code>), and Mountain (<code>001</code>)—become pure <span style="color:#ff6666"><b>Red</b></span>, <span style="color:#66ff66"><b>Green</b></span>, and <span style="color:#66aaff"><b>Blue</b></span>, representing focused, singular drives.</li>
-          <li><b>The Three Daughters (Secondary Colors — CMY):</b> The three two-Yang trigrams—Wind (<code>011</code>), Fire (<code>101</code>), and Lake (<code>110</code>)—become <span style="color:#55ffff"><b>Cyan</b></span>, <span style="color:#ff66ff"><b>Magenta</b></span>, and <span style="color:#ffff66"><b>Yellow</b></span>, representing blended, relational forces.</li>
+          <li><b>The Three Sons (Primary Colors — RGB):</b> The three single-Yang trigrams—Thunder (<code>100</code>), Water (<code>010</code>), and Mountain (<code>001</code>)—become pure red, green, and blue.</li>
+          <li><b>The Three Daughters (Secondary Colors — CMY):</b> The three two-Yang trigrams—Wind (<code>011</code>), Fire (<code>101</code>), and Lake (<code>110</code>)—become cyan, magenta, and yellow.</li>
         </ul>
 
         <h4>A Universal 6-Bit Matrix</h4>
-        <p>This same 2&sup3; &times; 2&sup3; = 64 combinatorial architecture echoes far beyond ancient philosophy—from the 6-dimensional hypercube in mathematics to the 64 triplet codons of human DNA, where three-position codes govern the building blocks of life. By uniting two trigrams inside a single Yin-Yang symbol, this app renders each hexagram as a 6-bit chromatic signature, letting your eyes read the energetic physics of a moment—whether through pure saturation, shared channels, or complementary opposites that balance into whole light.</p>
+        <p>This same 2&sup3; &times; 2&sup3; = 64 combinatorial architecture echoes far beyond ancient philosophy—from the 6-dimensional hypercube in mathematics to the 64 triplet codons of human DNA.</p>
 
         <h4>Five Lenses of Reflection</h4>
-        <p style="margin-bottom:0">Every reading pairs this optical color language with Jungian archetypes and timeless echoes from Lao Tzu, Rumi, and world philosophers—turning an ancient oracle into a living mirror for contemplation and clarity.</p>
+        <p style="margin-bottom:0">Every reading pairs this optical color language with Jungian archetypes and timeless echoes from Lao Tzu, Rumi, and world philosophers—turning an ancient oracle into a modern mirror.</p>
       </div>
     </div>
   </div>
  
 <script>
   let L=[1,1,1,1,1,1], M=[0,0,0,0,0,0], seq="kw", viewMode="primary";
-  const names="Qian — Creative|Kun — Receptive|Zhun — Difficulty|Meng — Youthful Folly|Xu — Waiting|Song — Conflict|Shi — Army|Bi — Holding Together|Xiao Chu — Small Taming|Lu — Treading|Tai — Peace|Pi — Standstill|Tong Ren — Fellowship|Da You — Great Possession|Qian — Modesty|Yu — Enthusiasm|Sui — Following|Gu — Work on Decayed|Lin — Approach|Guan — Contemplation|Shi He — Biting Through|Bi — Grace|Bo — Splitting Apart|Fu — Return|Wu Wang — Innocence|Da Chu — Great Taming|Yi — Corners of Mouth|Da Guo — Great Excess|Kan — Abysmal|Li — Clinging|Xian — Influence|Heng — Duration|Dun — Retreat|Da Zhuang — Great Power|Jin — Progress|Ming Yi — Darkening Light|Jia Ren — Family|Kui — Opposition|Jian — Obstruction|Xie — Deliverance|Sun — Decrease|Yi — Increase|Guai — Breakthrough|Gou — Coming to Meet|Cui — Gathering Together|Sheng — Pushing Upward|Kun — Oppression|Jing — Well|Ge — Revolution|Ding — Cauldron|Zhen — Arousing|Gen — Keeping Still|Jian — Development|Gui Mei — Marrying Maiden|Feng — Abundance|Lu — Wanderer|Xun — Gentle|Dui — Joyous|Huan — Dispersion|Jie — Limitation|Zhong Fu — Inner Truth|Xiao Guo — Small Excess|Ji Ji — After Completion|Wei Ji — Before Completion".split("|");
-  const bits="111111,000000,100010,010001,111010,010111,010000,000010,111011,110111,111000,000111,101111,111101,001000,000100,100110,011001,110000,000011,100101,101001,000001,100000,100111,111001,100001,011110,010010,101101,001110,011100,001111,111100,000101,101000,101011,110101,001010,010100,110001,100011,111110,011111,000110,011000,010110,011010,101110,011101,100100,001001,001011,110100,101100,001101,011011,110110,010011,110010,110011,001100,101010,010101".split(",");
+  const names="Qian — Creative|Kun — Receptive|Zhun — Difficulty|Meng — Youthful Folly|Xu — Waiting|Song — Conflict|Shi — Army|Bi — Holding Together|Xiao Chu — Small Taming|Lu — Treading Carefully|Tai — Peace|Pi — Standstill|Tong Ren — Fellowship|Da You — Great Possession|Qian — Modesty|Yu — Enthusiasm|Sui — Following|Gu — Work on the Decayed|Lin — Approach|Guan — Contemplation|Shi He — Biting Through|Bi — Grace|Bo — Splitting Apart|Fu — Return|Wu Wang — Innocence|Da Chu — Great Taming|Yi — Nourishment|Da Guo — Great Preponderance|Kan — The Abysmal|Li — The Clinging|Xian — Influence|Heng — Duration|Dun — Retreat|Da Zhuang — Great Power|Jin — Progress|Ming Yi — Darkening of the Light|Jia Ren — The Family|Kui — Opposition|Jian — Obstruction|Xie — Deliverance|Sun — Decrease|Yi — Increase|Guai — Breakthrough|Gou — Coming to Meet|Cui — Gathering Together|Sheng — Pushing Upward|Kun — Oppression|Jing — The Well|Ge — Revolution|Ding — The Cauldron|Zhen — The Arousing|Gen — Keeping Still|Jian — Development|Gui Mei — The Marrying Maiden|Feng — Abundance|Lu — The Wanderer|Xun — The Gentle|Dui — The Joyous|Huan — Dispersion|Jie — Limitation|Zhong Fu — Inner Truth|Xiao Guo — Small Excess|Ji Ji — After Completion|Wei Ji — Before Completion".split("|");
+  const bits="111111,000000,100010,010001,111010,010111,010000,000010,111011,110111,111000,000111,101111,111101,001000,000100,100110,011001,110000,000011,100101,101001,000001,100000,100111,111001,100001,011110,010010,101101,001110,011100,101110,011101,000101,101000,001011,110100,010100,001010,101100,001101,111100,111011,111010,000110,011000,000011,101011,011101,100100,001001,001110,100011,101110,011101,011011,110110,010011,110010,110011,001100,101010,010101".split(",");
 
   // FULL 64-ITEM TEXTS ARRAY HERE:
     const texts = [
-/* 1 */ "<b>1. 乾 Qián — Pure Momentum</b><br><i>White (Heaven) over White (Heaven) • Full-Spectrum Saturation</i><br><br><b>Archetype:</b> The Sovereign Creator<br>All three RGB channels burn at full intensity top and bottom, radiating pure, undivided Yang light. You are in a phase of unobstructed creative power—initiate bold projects and lead with clarity, while staying grounded so intensity doesn't turn into burnout.<br><br><i><b>Lao Tzu:</b> “The Tao gives birth to all things, nourishes them, and never claims ownership.”</i><br><br><i><b>Rumi:</b> “You are not a drop in the ocean; you are the entire ocean in a drop.”</i><br><br><i><b>Marcus Aurelius:</b> “You have power over your mind—not outside events. Realize this, and you will find strength.”</i>",
-/* 2 */ "<b>2. 坤 Kūn — Deep Receptivity</b><br><i>Black (Earth) over Black (Earth) • Pure Void Absorption</i><br><br><b>Archetype:</b> The Great Mother<br>Every RGB channel rests at zero, forming a rich, quiet canvas ready to receive and sustain form. Strength comes through yielding, listening, and supporting what is emerging rather than forcing outcomes—let the right path reveal itself before acting.<br><br><i><b>Lao Tzu:</b> “Know the masculine, yet keep to the feminine; become a channel for the world.”</i><br><br><i><b>Rumi:</b> “Let yourself be silently drawn by the strange pull of what you really love.”</i><br><br><i><b>Nikola Tesla:</b> “My brain is only a receiver, in the Universe there is a core from which we obtain knowledge, strength and inspiration.”</i>",
-/* 3 */ "<b>3. 屯 Zhūn — Initial Friction</b><br><i>Green (Water) over Red (Thunder) • Dual Primary Tension</i><br><br><b>Archetype:</b> The Pioneer in the Wilderness<br>Fluid Green depth sits atop raw Red spark—emotional complexity pressing down on a fresh impulse to break free. New beginnings rarely unfold smoothly; organize the chaos step-by-step, seek steady allies, and avoid rushing premature breakthroughs.<br><br><i><b>Lao Tzu:</b> “A journey of a thousand miles begins beneath your feet.”</i><br><br><i><b>Rumi:</b> “Patience is not sitting and waiting, it is foreseeing; it is looking at the thorn and seeing the rose.”</i><br><br><i><b>Friedrich Nietzsche:</b> “One must still have chaos in oneself to be able to give birth to a dancing star.”</i>",
-/* 4 */ "<b>4. 蒙 Méng — Beginner's Mind</b><br><i>Blue (Mountain) over Green (Water) • Dual Primary Focus</i><br><br><b>Archetype:</b> The Seeker & The Wise Mentor<br>Cool Blue stillness contains restless Green depths—a mind free of impulsive Red heat, ready to be shaped. Drop the need to appear expert; ask honest questions and let steady discipline turn raw curiosity into genuine mastery.<br><br><i><b>Lao Tzu:</b> “In the pursuit of learning, every day something is acquired; in the pursuit of Tao, every day something is dropped.”</i><br><br><i><b>Rumi:</b> “Sell your cleverness and buy bewilderment.”</i><br><br><i><b>Shunryu Suzuki:</b> “In the beginner's mind there are many possibilities, but in the expert's there are few.”</i>",
-/* 5 */ "<b>5. 需 Xū — Nourishing Patience</b><br><i>Green (Water) over White (Heaven) • Light Beneath Depth</i><br><br><b>Archetype:</b> The Patient Strategist<br>Full-spectrum White light gathers beneath cool Green waters, signaling immense readiness held back by external conditions. Do not force your way through the storm—rest, refuel, and stay composed until the mist clears.<br><br><i><b>Lao Tzu:</b> “Muddy water, let stand, becomes clear.”</i><br><br><i><b>Rumi:</b> “Be patient where you sit in the dark; the dawn is coming.”</i><br><br><i><b>Leo Tolstoy:</b> “The two most powerful warriors are patience and time.”</i>",
-/* 6 */ "<b>6. 訟 Sòng — Inner & Outer Conflict</b><br><i>White (Heaven) over Green (Water) • Light Above Depth</i><br><br><b>Archetype:</b> The Mediator & The Adversary<br>Bright White force presses downward against resistant Green currents, creating sharp friction between will and emotion. Winning an argument right now costs more than it gains—step back, seek impartial counsel, and find resolution halfway.<br><br><i><b>Lao Tzu:</b> “The sage does not contend, and therefore no one in the world can contend with him.”</i><br><br><i><b>Rumi:</b> “Out beyond ideas of wrongdoing and rightdoing, there is a field. I'll meet you there.”</i><br><br><i><b>Epictetus:</b> “It is not events that disturb people, it is their judgments concerning them.”</i>",
-/* 7 */ "<b>7. 師 Shī — Disciplined Focus</b><br><i>Black (Earth) over Green (Water) • Void Containing Flow</i><br><br><b>Archetype:</b> The Grounded Commander<br>Vast Black receptivity surrounds a single Green current—quiet outer structure channeling deep collective energy. Scattered effort will fail; rally your resources around a clear, ethical objective and lead through calm integrity.<br><br><i><b>Lao Tzu:</b> “A good traveler has no fixed plans, and is not intent on arriving.”</i><br><br><i><b>Rumi:</b> “Set your life on fire; seek those who fan your flames.”</i><br><br><i><b>Sun Tzu:</b> “Victorious warriors win first and then go to war, while defeated warriors go to war first and then seek to win.”</i>",
-/* 8 */ "<b>8. 比 Bǐ — Magnetic Alignment</b><br><i>Green (Water) over Black (Earth) • Flow Over Void</i><br><br><b>Archetype:</b> The Devoted Ally<br>Nourishing Green water flows naturally across open Black ground, illustrating effortless cohesion and shared purpose. Reach out and build genuine alliances now—authentic connection thrives when rooted in sincerity rather than obligation.<br><br><i><b>Lao Tzu:</b> “The highest good is like water, benefiting all things without competing.”</i><br><br><i><b>Rumi:</b> “Be a lamp, or a lifeboat, or a ladder; help someone's soul heal.”</i><br><br><i><b>Aristotle:</b> “Friendship is a single soul dwelling in two bodies.”</i>",
-/* 9 */ "<b>9. 小畜 Xiǎo Chù — Subtle Restraint</b><br><i>Cyan (Wind) over White (Heaven) • Shared Green & Blue Channels</i><br><br><b>Archetype:</b> The Patient Gardener<br>Penetrating Cyan breezes temper full-spectrum White light, sharing cool clarity while holding back impulsive Red heat. Major breakthroughs aren't ripe yet—refine small details, cultivate patience, and let gentle consistency do the heavy lifting.<br><br><i><b>Lao Tzu:</b> “Accomplish the great task by a series of small acts.”</i><br><br><i><b>Rumi:</b> “Little by little, one travels far.”</i><br><br><i><b>Confucius:</b> “It does not matter how slowly you go as long as you do not stop.”</i>",
-/* 10 */ "<b>10. 履 Lǚ — Mindful Treading</b><br><i>White (Heaven) over Yellow (Lake) • Shared Red & Green Channels</i><br><br><b>Archetype:</b> The Graceful Acrobat<br>Radiant White clarity rests above warm Yellow openness, sharing active lower channels while keeping Blue detachment high. You are walking near potent, unpredictable energy—move with courtesy, lightness, and precision to pass safely.<br><br><i><b>Lao Tzu:</b> “Watchful, like men crossing a winter stream.”</i><br><br><i><b>Rumi:</b> “Where there is ruin, there is hope for a treasure; tread softly.”</i><br><br><i><b>Thich Nhat Hanh:</b> “Walk as if you are kissing the Earth with your feet.”</i>",
-/* 11 */ "<b>11. 泰 Tài — Effortless Flow</b><br><i>Black (Earth) over White (Heaven) • Complementary Polarity</i><br><br><b>Archetype:</b> The Harmonizer (Anima & Animus in Union)<br>Heavy Black Yin settles downward while radiant White Yang rises, merging every RGB channel into seamless exchange. Conditions are wide open for collaboration and momentum—share energy generously while the channels flow without friction.<br><br><i><b>Lao Tzu:</b> “The Tao does nothing, yet nothing is left undone.”</i><br><br><i><b>Rumi:</b> “When you do things from your soul, you feel a river moving in you, a joy.”</i><br><br><i><b>Alan Watts:</b> “The only way to make sense out of change is to plunge into it, move with it, and join the dance.”</i>",
-/* 12 */ "<b>12. 否 Pǐ — Creative Stagnation</b><br><i>White (Heaven) over Black (Earth) • Polarized Separation</i><br><br><b>Archetype:</b> The Hermit in Retreat<br>Full-spectrum White rises away from pure Black void, pulling upper and lower frequencies apart into silence. External progress is blocked and communication feels flat—withdraw your energy inward, protect your integrity, and wait out the freeze.<br><br><i><b>Lao Tzu:</b> “When things reach their peak, they begin to decline; turn inward to find your root.”</i><br><br><i><b>Rumi:</b> “Do not grieve; anything you lose comes round in another form.”</i><br><br><i><b>Seneca:</b> “Retire into yourself as much as possible; associate with those who will make a better man of you.”</i>",
-/* 13 */ "<b>13. 同人 Tóng Rén — Shared Vision</b><br><i>White (Heaven) over Magenta (Fire) • Shared Red & Blue Channels</i><br><br><b>Archetype:</b> The Kindred Spirit<br>Full White light illuminates vibrant Magenta flame, uniting high Blue vision with active Red warmth in the open. True fellowship grows when people gather around a transparent, universal purpose rather than private cliques.<br><br><i><b>Lao Tzu:</b> “In dwelling, be close to the land; in meditation, go deep in the heart.”</i><br><br><i><b>Rumi:</b> “Come, come, whoever you are; ours is not a caravan of despair.”</i><br><br><i><b>Ubuntu Proverb:</b> “I am because we are.”</i>",
-/* 14 */ "<b>14. 大有 Dà Yǒu — Radiant Abundance</b><br><i>Magenta (Fire) over White (Heaven) • Shared Red & Blue Channels</i><br><br><b>Archetype:</b> The Benevolent Steward<br>Brilliant Magenta flame crowns full-spectrum White light, broadcasting clarity and warmth from a foundation of pure strength. Resources and recognition are flowing toward you—stay humble and distribute your gifts wisely to sustain lasting prosperity.<br><br><i><b>Lao Tzu:</b> “The sage does not hoard; the more he gives to others, the more he has of his own.”</i><br><br><i><b>Rumi:</b> “Be like the sun for grace and mercy; shine without asking whose house you warm.”</i><br><br><i><b>Epicurus:</b> “Wealth consists not in having great possessions, but in having few wants.”</i>",
-/* 15 */ "<b>15. 謙 Qiān — Quiet Mastery</b><br><i>Black (Earth) over Blue (Mountain) • Void Over Stillness</i><br><br><b>Archetype:</b> The Humble Sage<br>Open Black simplicity rests over cool Blue stillness, stripping away flashy Red and Green ego displays. True strength needs no advertisement—stay grounded, level extremes, and let steady competence speak for itself.<br><br><i><b>Lao Tzu:</b> “All streams flow to the sea because it is lower than they are; humility gives it its power.”</i><br><br><i><b>Rumi:</b> “Be like the flowing river, silent in the night; bow low to carry the whole sky.”</i><br><br><i><b>C.S. Lewis:</b> “Humility is not thinking less of yourself, it's thinking of yourself less.”</i>",
-/* 16 */ "<b>16. 豫 Yù — Resonant Enthusiasm</b><br><i>Red (Thunder) over Black (Earth) • Spark Over Void</i><br><br><b>Archetype:</b> The Inspiring Bard<br>A vibrant Red pulse breaks out across receptive Black ground, turning quiet potential into contagious rhythm and momentum. Rally people around a shared vision, yet keep your excitement anchored in preparation rather than wishful thinking.<br><br><i><b>Lao Tzu:</b> “Music and delicacies make the passing stranger stop; stay rooted in the quiet center.”</i><br><br><i><b>Rumi:</b> “We have fallen into the place where everything is music.”</i><br><br><i><b>Ralph Waldo Emerson:</b> “Nothing great was ever achieved without enthusiasm.”</i>",
-/* 17 */ "<b>17. 隨 Suí — Adaptive Flow</b><br><i>Yellow (Lake) over Red (Thunder) • Shared Red Channel</i><br><br><b>Archetype:</b> The Shape-Shifter<br>Joyful Yellow openness rides atop energetic Red impulse, sharing a common spark while releasing rigid Blue control. Stop swimming upstream—adapt to the rhythm of the moment, follow what genuinely aligns, and release outdated plans.<br><br><i><b>Lao Tzu:</b> “Yield and overcome; bend and be straight.”</i><br><br><i><b>Rumi:</b> “Dance, when you're broken open; dance in the middle of the fighting.”</i><br><br><i><b>Charles Darwin:</b> “It is not the strongest of the species that survives, nor the most intelligent, but the one most responsive to change.”</i>",
-/* 18 */ "<b>18. 蠱 Gǔ — Repairing the Shadow</b><br><i>Blue (Mountain) over Cyan (Wind) • Shared Blue Channel</i><br><br><b>Archetype:</b> The Inner Alchemist<br>Still Blue awareness looks down into penetrating Cyan currents, sharing high clarity to expose what has quietly decayed beneath the surface. Confront lingering habits or neglected issues now—healing the root transforms stagnation into renewal.<br><br><i><b>Lao Tzu:</b> “Confront the difficult while it is still easy; accomplish the great task while it is small.”</i><br><br><i><b>Rumi:</b> “The cure for pain is in the pain; look closely at what you have avoided.”</i><br><br><i><b>Carl Jung:</b> “Until you make the unconscious conscious, it will direct your life and you will call it fate.”</i>",
-/* 19 */ "<b>19. 臨 Lín — Rising Influence</b><br><i>Black (Earth) over Yellow (Lake) • Void Over Warmth</i><br><br><b>Archetype:</b> The Generous Mentor<br>Receptive Black space welcomes warm Yellow vitality rising from below, creating an inviting climate for growth and connection. Step forward to guide, teach, and build while momentum is strong, knowing every cycle eventually shifts.<br><br><i><b>Lao Tzu:</b> “Governing a large country is like frying a small fish—do not overhandle it.”</i><br><br><i><b>Rumi:</b> “Raise your words, not voice; it is rain that grows flowers, not thunder.”</i><br><br><i><b>Albert Schweitzer:</b> “Example is not the main thing in influencing others; it is the only thing.”</i>",
-/* 20 */ "<b>20. 觀 Guān — Contemplative Vision</b><br><i>Cyan (Wind) over Black (Earth) • Clarity Over Void</i><br><br><b>Archetype:</b> The Detached Observer<br>High Cyan clarity sweeps cleanly across open Black ground, offering an unobstructed panoramic view without impulsive Red distortion. Pause action and step back to observe the deeper pattern—insight arrives when you look without judgment.<br><br><i><b>Lao Tzu:</b> “Without going outside, you may know the whole world.”</i><br><br><i><b>Rumi:</b> “Silence is the language of God, all else is poor translation.”</i><br><br><i><b>Jiddu Krishnamurti:</b> “The ability to observe without evaluating is the highest form of intelligence.”</i>",
-/* 21 */ "<b>21. 噬嗑 Shì Kè — Decisive Breakthrough</b><br><i>Magenta (Fire) over Red (Thunder) • Shared Red Channel</i><br><br><b>Archetype:</b> The Truth-Seeker<br>Sharp Magenta illumination meets insistent Red drive, burning straight through obstacles with focused heat and clarity. Something is blocking honest exchange—address the root issue directly and cleanly so energy can circulate again.<br><br><i><b>Lao Tzu:</b> “Truthful words are not beautiful; beautiful words are not truthful.”</i><br><br><i><b>Rumi:</b> “What hurts you, blesses you; darkness is your candle.”</i><br><br><i><b>George Orwell:</b> “In a time of deceit telling the truth is a revolutionary act.”</i>",
-/* 22 */ "<b>22. 賁 Bì — Essential Form</b><br><i>Blue (Mountain) over Magenta (Fire) • Shared Blue Channel</i><br><br><b>Archetype:</b> The Aesthetic Artisan<br>Cool Blue structure frames glowing Magenta warmth, sharing high clarity to give inner passion elegant outer expression. Presentation and beauty elevate your message right now, provided style serves substance rather than hiding emptiness.<br><br><i><b>Lao Tzu:</b> “Simplicity, patience, compassion—these three are your greatest treasures.”</i><br><br><i><b>Rumi:</b> “Let the beauty we love be what we do.”</i><br><br><i><b>Plato:</b> “Beauty is the splendor of truth.”</i>",
-/* 23 */ "<b>23. 剝 Bō — Graceful Release</b><br><i>Blue (Mountain) over Black (Earth) • Stillness Over Void</i><br><br><b>Archetype:</b> The Stoic Minimalist<br>A single cool Blue ridge rests atop pure Black void, showing outward structures peeling away down to bare essentials. Do not cling to what is naturally crumbling—let outdated commitments fall away so new roots can form undisturbed.<br><br><i><b>Lao Tzu:</b> “To attain knowledge, add things every day; to attain wisdom, remove things every day.”</i><br><br><i><b>Rumi:</b> “Why do you stay in prison when the door is so wide open?”</i><br><br><i><b>Rainer Maria Rilke:</b> “Let everything happen to you: beauty and terror. Just keep going. No feeling is final.”</i>",
-/* 24 */ "<b>24. 復 Fù — The Turning Point</b><br><i>Black (Earth) over Red (Thunder) • Void Over Fresh Spark</i><br><br><b>Archetype:</b> The Reborn Traveler<br>Beneath vast Black stillness, a single Red line ignites at the very bottom—the quiet return of light after winter solstice. Nurture this fragile new impulse gently; protect your energy and allow momentum to rebuild naturally.<br><br><i><b>Lao Tzu:</b> “Returning to the root is stillness; stillness is called returning to one's destiny.”</i><br><br><i><b>Rumi:</b> “Every moment I shape my destiny with a chisel; I am a carpenter of my own soul.”</i><br><br><i><b>Albert Camus:</b> “In the midst of winter, I found there was, within me, an invincible summer.”</i>",
-/* 25 */ "<b>25. 無妄 Wú Wàng — Innocent Action</b><br><i>White (Heaven) over Red (Thunder) • Light Over Pure Spark</i><br><br><b>Archetype:</b> The Spontaneous Child<br>Full-spectrum White clarity aligns directly with an uncalculated Red impulse, free from manipulative agendas. Act from genuine instinct and integrity rather than trying to engineer outcomes—authenticity is your strongest protection.<br><br><i><b>Lao Tzu:</b> “Being deeply loved gives you strength, while loving deeply gives you courage.”</i><br><br><i><b>Rumi:</b> “Yesterday I was clever, so I wanted to change the world; today I am wise, so I am changing myself.”</i><br><br><i><b>Oscar Wilde:</b> “Be yourself; everyone else is already taken.”</i>",
-/* 26 */ "<b>26. 大畜 Dà Chù — Stored Power</b><br><i>Blue (Mountain) over White (Heaven) • Stillness Containing Light</i><br><br><b>Archetype:</b> The Disciplined Master<br>Cool Blue restraint holds full-spectrum White power in reserve, concentrating immense energy instead of scattering it. Use this pause to deepen your knowledge, study timeless principles, and build capacity for the major leap ahead.<br><br><i><b>Lao Tzu:</b> “He who knows others is wise; he who knows himself is enlightened.”</i><br><br><i><b>Rumi:</b> “Sit, be still, and listen, for you are drunk and we are at the edge of the roof.”</i><br><br><i><b>Leonardo da Vinci:</b> “He who loves practice without theory is like the sailor who boards ship without a rudder.”</i>",
-/* 27 */ "<b>27. 頤 Yí — Conscious Nourishment</b><br><i>Blue (Mountain) over Red (Thunder) • Stillness Framing Spark</i><br><br><b>Archetype:</b> The Mindful Caretaker<br>Cool Blue stillness caps an active Red base with empty Black space between—a visual vessel asking what you take in and what you express. Pay close attention to what feeds your body, mind, and words; quality input creates steady vitality.<br><br><i><b>Lao Tzu:</b> “Fill your bowl to the brim and it will spill; keep sharpening your knife and it will blunt.”</i><br><br><i><b>Rumi:</b> “You are what you seek; feed the soul what belongs to light.”</i><br><br><i><b>Hippocrates:</b> “Let food be thy medicine and medicine be thy food.”</i>",
-/* 28 */ "<b>28. 大過 Dà Guò — Critical Load</b><br><i>Yellow (Lake) over Cyan (Wind) • Shared Green Channel</i><br><br><b>Archetype:</b> The Rebel Crossing the Bridge<br>Warm Yellow and cool Cyan surround a heavy middle core, sharing Green intensity while outer supports feel thin. Pressure has reached a tipping point—act boldly to relieve the strain and relocate before the beam bends too far.<br><br><i><b>Lao Tzu:</b> “A tree that fills a man's embrace grows from a tiny seedling; know when to shift weight.”</i><br><br><i><b>Rumi:</b> “Don't be satisfied with stories, how things have gone with others; unfold your own myth.”</i><br><br><i><b>Søren Kierkegaard:</b> “To dare is to lose one's footing momentarily. Not to dare is to lose oneself.”</i>",
-/* 29 */ "<b>29. 坎 Kǎn — Navigating the Abyss</b><br><i>Green (Water) over Green (Water) • Pure Green Saturation</i><br><br><b>Archetype:</b> The Depth Explorer<br>Doubled Green primary light immerses both halves in deep, relentless emotional and situational currents. You cannot bypass uncertainty—stay sincere, keep moving like water through narrow canyons, and trust your inner compass.<br><br><i><b>Lao Tzu:</b> “Nothing in the world is as soft and yielding as water, yet nothing dissolves the hard so well.”</i><br><br><i><b>Rumi:</b> “The wound is the place where the Light enters you.”</i><br><br><i><b>Viktor Frankl:</b> “When we are no longer able to change a situation, we are challenged to change ourselves.”</i>",
-/* 30 */ "<b>30. 離 Lí — Lucid Flame</b><br><i>Magenta (Fire) over Magenta (Fire) • Pure Magenta Saturation</i><br><br><b>Archetype:</b> The Illuminated Visionary<br>Doubled Magenta secondary light radiates intense Red-Blue clarity around a receptive hollow center. Awareness is sharp, yet fire depends on what it clings to—anchor your brilliance in humble, sustainable commitments so you illuminate without burning out.<br><br><i><b>Lao Tzu:</b> “He who defines himself can't know who he really is; shine without dazzling.”</i><br><br><i><b>Rumi:</b> “Set your life on fire; be the lamp that illuminates the dark room.”</i><br><br><i><b>Carl Jung:</b> “One does not become enlightened by imagining figures of light, but by making the darkness conscious.”</i>",
-/* 31 */ "<b>31. 咸 Xián — Magnetic Resonance</b><br><i>Yellow (Lake) over Blue (Mountain) • Complementary Contrast</i><br><br><b>Archetype:</b> The Attuned Lover<br>True RGB opposites: warm Yellow (Red + Green) over cool Blue (top channel), uniting every frequency across the Yin-Yang divide. Openness meets stillness, creating immediate mutual attraction—drop defensive armor and let genuine receptivity draw people in.<br><br><i><b>Lao Tzu:</b> “Softness triumphs over hardness, feebleness over strength.”</i><br><br><i><b>Rumi:</b> “Your task is not to seek for love, but merely to seek and find all the barriers within yourself.”</i><br><br><i><b>Simone Weil:</b> “Attention is the rarest and purest form of generosity.”</i>",
-/* 32 */ "<b>32. 恆 Héng — Enduring Rhythm</b><br><i>Red (Thunder) over Cyan (Wind) • Complementary Contrast</i><br><br><b>Archetype:</b> The Steadfast Craftsman<br>Complementary opposites: active Red impulse above penetrating Cyan flow, completing the full RGB spectrum through continuous motion. Lasting success doesn't come from dramatic bursts—establish a sustainable daily rhythm and stay faithful to your core direction.<br><br><i><b>Lao Tzu:</b> “Nature does not hurry, yet everything is accomplished.”</i><br><br><i><b>Rumi:</b> “Wear gratitude like a cloak and it will feed every corner of your life.”</i><br><br><i><b>Will Durant:</b> “We are what we repeatedly do. Excellence, then, is not an act, but a habit.”</i>",
-/* 33 */ "<b>33. 遯 Dùn — Strategic Retreat</b><br><i>White (Heaven) over Blue (Mountain) • Light Over Stillness</i><br><br><b>Archetype:</b> The Wise Strategist<br>Full-spectrum White rises cleanly above cool Blue stillness, preserving bright clarity by stepping away from encroaching shadow. Retreat is not defeat when timing turns unfavorable—disengage calmly, conserve your strength, and maintain inner sovereignty.<br><br><i><b>Lao Tzu:</b> “Retire when the work is done; this is the way of heaven.”</i><br><br><i><b>Rumi:</b> “Leave the world of noise and enter the sanctuary of your own quiet heart.”</i><br><br><i><b>Arthur Schopenhauer:</b> “A man can be himself only so long as he is alone.”</i>",
-/* 34 */ "<b>34. 大壯 Dà Zhuàng — Channeling Power</b><br><i>Red (Thunder) over White (Heaven) • Spark Over Light</i><br><br><b>Archetype:</b> The Noble Warrior<br>Raw Red energy surges atop full-spectrum White power, amplifying momentum to its peak threshold. You have abundant strength right now—direct it strictly through ethical restraint rather than reckless force so you don't shatter what you're building.<br><br><i><b>Lao Tzu:</b> “He who conquers others is strong; he who conquers himself is mighty.”</i><br><br><i><b>Rumi:</b> “Be strong like a mountain, yet gentle like the breeze that passes over it.”</i><br><br><i><b>Aristotle:</b> “I count him braver who overcomes his desires than him who conquers his enemies.”</i>",
-/* 35 */ "<b>35. 晉 Jìn — Dawn of Clarity</b><br><i>Magenta (Fire) over Black (Earth) • Radiance Over Void</i><br><br><b>Archetype:</b> The Rising Sun<br>Vibrant Magenta light rises effortlessly above open Black earth, illuminating everything with warmth and clear vision. Recognition and progress come naturally when your intentions are transparent—step into the light and share your gifts openly.<br><br><i><b>Lao Tzu:</b> “The sage wears coarse cloth yet carries jade within his heart.”</i><br><br><i><b>Rumi:</b> “We are born of love; love is our mother, and light is our true home.”</i><br><br><i><b>Ralph Waldo Emerson:</b> “What lies behind us and what lies before us are tiny matters compared to what lies within us.”</i>",
-/* 36 */ "<b>36. 明夷 Míng Yí — Veiled Light</b><br><i>Black (Earth) over Magenta (Fire) • Void Over Radiance</i><br><br><b>Archetype:</b> The Underground Keeper<br>Heavy Black earth covers glowing Magenta flame, sheltering bright inner awareness beneath a quiet, unassuming exterior. When outer conditions are hostile or blind, dim your outward display—guard your inner clarity patiently until dawn returns.<br><br><i><b>Lao Tzu:</b> “The wise man keeps his light concealed so he may endure without harm.”</i><br><br><i><b>Rumi:</b> “Inside you there's an artist you don't know about; guard that hidden spark.”</i><br><br><i><b>Baltasar Gracián:</b> “Never show your wounded finger, for everything will knock against it.”</i>",
-/* 37 */ "<b>37. 家人 Jiā Rén — Inner Sanctuary</b><br><i>Cyan (Wind) over Magenta (Fire) • Shared Blue Channel</i><br><br><b>Archetype:</b> The Hearth-Keeper<br>Gentle Cyan clarity circulates above warm Magenta flame, sharing high Blue awareness to keep the inner circle cohesive. Order in the outer world begins with integrity at home—tend your core relationships with warmth, clear roles, and honest speech.<br><br><i><b>Lao Tzu:</b> “Cultivate virtue in the family, and its influence will overflow naturally.”</i><br><br><i><b>Rumi:</b> “Wherever you are, and whatever you do, be in love.”</i><br><br><i><b>Confucius:</b> “The strength of a nation derives from the integrity of the home.”</i>",
-/* 38 */ "<b>38. 睽 Kuí — Creative Divergence</b><br><i>Magenta (Fire) over Yellow (Lake) • Shared Red Channel</i><br><br><b>Archetype:</b> The Individualist<br>Rising Magenta flame pulls upward while warm Yellow waters settle downward, sharing Red vitality yet moving in opposite directions. Differences in perspective are sharp right now—seek harmony in small, practical matters while honoring genuine individuality.<br><br><i><b>Lao Tzu:</b> “True harmony embraces contrast without forcing uniformity.”</i><br><br><i><b>Rumi:</b> “The lamps are different, but the Light is the same.”</i><br><br><i><b>Anaïs Nin:</b> “We don't see things as they are, we see them as we are.”</i>",
-/* 39 */ "<b>39. 蹇 Jiǎn — Wise Detour</b><br><i>Green (Water) over Blue (Mountain) • Dual Primary Stillness</i><br><br><b>Archetype:</b> The Reflective Pilgrim<br>Deep Green currents pool against a steep Blue mountain, halting forward motion without impulsive Red heat. Pushing straight ahead only drains energy—pause, examine your inner footing, and turn the obstacle into a moment for self-refinement.<br><br><i><b>Lao Tzu:</b> “To go forward is to retreat; the path curves around the stone.”</i><br><br><i><b>Rumi:</b> “The obstacle on the path becomes the path.”</i><br><br><i><b>Marcus Aurelius:</b> “The impediment to action advances action. What stands in the way becomes the way.”</i>",
-/* 40 */ "<b>40. 解 Xiè — Sweet Release</b><br><i>Red (Thunder) over Green (Water) • Dual Primary Awakening</i><br><br><b>Archetype:</b> The Liberator<br>A clean Red spark breaks above cool Green depths like spring thunder clearing winter frost. Tension is finally dissolving—forgive lingering grievances, simplify your commitments, and move swiftly while the air is fresh.<br><br><i><b>Lao Tzu:</b> “Let go of what weighs you down, and lightness returns of itself.”</i><br><br><i><b>Rumi:</b> “Run from what's comfortable; forget safety, live where you fear to live.”</i><br><br><i><b>Maya Angelou:</b> “We delight in the beauty of the butterfly, but rarely admit the changes it has gone through.”</i>",
-/* 41 */ "<b>41. 損 Sǔn — Intentional Simplification</b><br><i>Blue (Mountain) over Yellow (Lake) • Complementary Contrast</i><br><br><b>Archetype:</b> The Ascetic Artist<br>True RGB opposites: cool Blue stillness (top channel) rests over warm Yellow abundance (Red + Green), balancing restraint and expression across the full spectrum. Strip away excess ego and clutter—reducing what is nonessential restores deep inner vitality.<br><br><i><b>Lao Tzu:</b> “Less and less do you need to force things, until finally you arrive at non-action.”</i><br><br><i><b>Rumi:</b> “The quieter you become, the more you are able to hear.”</i><br><br><i><b>Antoine de Saint-Exupéry:</b> “Perfection is achieved, not when there is nothing more to add, but when there is nothing left to take away.”</i>",
-/* 42 */ "<b>42. 益 Yì — Generous Expansion</b><br><i>Cyan (Wind) over Red (Thunder) • Complementary Contrast</i><br><br><b>Archetype:</b> The Benefactor<br>Complementary opposites: penetrating Cyan clarity above active Red impulse, completing all three RGB channels in dynamic motion. Momentum and support are flowing into your sails—act boldly for the greater good and share gains while the current runs strong.<br><br><i><b>Lao Tzu:</b> “The more you give to others, the more you possess.”</i><br><br><i><b>Rumi:</b> “Be generous like a river, compassionate like the sun, humble like the earth.”</i><br><br><i><b>Rabindranath Tagore:</b> “I slept and dreamt that life was joy. I awoke and saw that life was service. I acted and behold, service was joy.”</i>",
-/* 43 */ "<b>43. 夬 Guài — Resolute Breakthrough</b><br><i>Yellow (Lake) over White (Heaven) • Shared Red & Green Channels</i><br><br><b>Archetype:</b> The Truth-Speaker<br>Bright Yellow openness crowns full-spectrum White power, leaving only a single top Blue Yin opening at the summit. Accumulated tension demands clear, honest resolution—name the truth calmly and firmly without resorting to aggression.<br><br><i><b>Lao Tzu:</b> “A tree that cannot bend will crack; speak truth with quiet certainty.”</i><br><br><i><b>Rumi:</b> “Speak a new language so that the world will be a new world.”</i><br><br><i><b>Vaclav Havel:</b> “Hope is not the conviction that something will turn out well, but the certainty that something makes sense.”</i>",
-/* 44 */ "<b>44. 姤 Gòu — Unexpected Encounter</b><br><i>White (Heaven) over Cyan (Wind) • Shared Green & Blue Channels</i><br><br><b>Archetype:</b> The Temptress & The Watchful Sage<br>Full-spectrum White light rests atop penetrating Cyan, where a single bottom Red Yin line slips beneath five Yang lines. A sudden, potent influence is entering your orbit—recognize its pull early and maintain clear boundaries before it takes over.<br><br><i><b>Lao Tzu:</b> “Know the white, yet keep to the black; guard the threshold before desire swells.”</i><br><br><i><b>Rumi:</b> “Be watchful of what enters the guest house of your heart.”</i><br><br><i><b>Socrates:</b> “The secret of change is to focus all of your energy not on fighting the old, but on building the new.”</i>",
-/* 45 */ "<b>45. 萃 Cuì — Magnetic Gathering</b><br><i>Yellow (Lake) over Black (Earth) • Warmth Over Void</i><br><br><b>Archetype:</b> The Community Builder<br>Joyful Yellow openness gathers atop vast Black receptivity, drawing scattered energies into a shared center. People are ready to unite around a meaningful purpose—align around clear values and prepare wisely for the collective energy you attract.<br><br><i><b>Lao Tzu:</b> “Cultivate virtue in the community, and harmony becomes abundant.”</i><br><br><i><b>Rumi:</b> “Come together in the circle of love; alone we are drops, together an ocean.”</i><br><br><i><b>Aristotle:</b> “The whole is greater than the sum of its parts.”</i>",
-/* 46 */ "<b>46. 升 Shēng — Organic Ascent</b><br><i>Black (Earth) over Cyan (Wind) • Void Over Rising Clarity</i><br><br><b>Archetype:</b> The Steady Climber<br>Receptive Black soil shelters a rising Cyan sprout, illustrating quiet, inevitable upward growth without harsh Red force. Progress comes step-by-step through sincerity and persistence—seek wise mentors and trust gradual elevation.<br><br><i><b>Lao Tzu:</b> “A towering tree begins as a hair-thin shoot; rise without forcing.”</i><br><br><i><b>Rumi:</b> “As you start to walk on the way, the way appears.”</i><br><br><i><b>Japanese Proverb:</b> “Fall seven times, stand up eight.”</i>",
-/* 47 */ "<b>47. 困 Kùn — The Crucible</b><br><i>Yellow (Lake) over Green (Water) • Shared Green Channel</i><br><br><b>Archetype:</b> The Resilient Pilgrim<br>Warm Yellow water drains into deep Green currents below, sharing the middle emotional channel while leaving outer resources dry. External support has temporarily evaporated—save your words, stay cheerful under pressure, and let adversity forge unshakable character.<br><br><i><b>Lao Tzu:</b> “Misfortune is what fortune depends upon; stillness in the dark reveals true strength.”</i><br><br><i><b>Rumi:</b> “Don't turn away; keep your gaze on the bandaged place—that's where the light enters.”</i><br><br><i><b>Friedrich Nietzsche:</b> “He who has a why to live for can bear almost any how.”</i>",
-/* 48 */ "<b>48. 井 Jǐng — The Unfailing Source</b><br><i>Green (Water) over Cyan (Wind) • Shared Green Channel</i><br><br><b>Archetype:</b> The Keeper of the Well<br>Deep Green water rises through penetrating Cyan wood, sharing the vital middle channel to nourish everything around it. Structures and habits may change, yet your core inner wisdom remains inexhaustible—tend the source and keep your buckets whole.<br><br><i><b>Lao Tzu:</b> “The Tao is like a well: used but never used up.”</i><br><br><i><b>Rumi:</b> “Stop acting so small; you are the universe in ecstatic motion.”</i><br><br><i><b>Heraclitus:</b> “I searched myself, and found an endless depth.”</i>",
-/* 49 */ "<b>49. 革 Gé — Radical Transformation</b><br><i>Yellow (Lake) over Magenta (Fire) • Shared Red Channel</i><br><br><b>Archetype:</b> The Revolutionary Alchemist<br>Warm Yellow waters meet blazing Magenta flame, sharing intense Red heat that turns both elements into steam and renewal. Old skins must be shed when their cycle ends—wait until timing is undeniable, then transform cleanly and completely.<br><br><i><b>Lao Tzu:</b> “To become whole, first let yourself be broken open; renewal follows the seasons.”</i><br><br><i><b>Rumi:</b> “Be melting snow; wash yourself of yourself.”</i><br><br><i><b>Heraclitus:</b> “No man ever steps in the same river twice, for it's not the same river and he's not the same man.”</i>",
-/* 50 */ "<b>50. 鼎 Dǐng — Sacred Alchemy</b><br><i>Magenta (Fire) over Cyan (Wind) • Shared Blue Channel</i><br><br><b>Archetype:</b> The Master Alchemist<br>Radiant Magenta flame burns atop nourishing Cyan wood, sharing high Blue clarity to refine raw ingredients into wisdom. You are turning raw life experience into lasting spiritual and creative nourishment—align your vessel with higher purpose.<br><br><i><b>Lao Tzu:</b> “Shape clay into a vessel; it is the space within that makes it useful.”</i><br><br><i><b>Rumi:</b> “I was raw, I was cooked, I was burned into pure light.”</i><br><br><i><b>Carl Jung:</b> “The meeting of two personalities is like the contact of two chemical substances: if there is any reaction, both are transformed.”</i>",
-/* 51 */ "<b>51. 震 Zhèn — Electric Awakening</b><br><i>Red (Thunder) over Red (Thunder) • Pure Red Saturation</i><br><br><b>Archetype:</b> The Awakener<br>Double-saturated primary Red—pure bottom-line impulse with zero dilution. A sudden jolt breaks through stagnation and wakes up dormant energy; don't freeze in shock—channel the surge into decisive, grounded action.<br><br><i><b>Lao Tzu:</b> “Heavy is the root of light; unmoved is the master of all movement.”</i><br><br><i><b>Rumi:</b> “Knock, and He'll open the door; vanish, and He'll make you shine like the sun.”</i><br><br><i><b>Nikola Tesla:</b> “If you want to find the secrets of the universe, think in terms of energy, frequency and vibration.”</i>",
-/* 52 */ "<b>52. 艮 Gèn — Sacred Stillness</b><br><i>Blue (Mountain) over Blue (Mountain) • Pure Blue Saturation</i><br><br><b>Archetype:</b> The Contemplative Monk<br>Double-saturated primary Blue—pure top-channel stillness without Red agitation or Green drift. Stop chasing external movement and anchor your awareness in the present moment—when the mind grows quiet, clarity becomes effortless.<br><br><i><b>Lao Tzu:</b> “To the mind that is still, the whole universe surrenders.”</i><br><br><i><b>Rumi:</b> “Listen to silence; it has so much to say.”</i><br><br><i><b>Blaise Pascal:</b> “All of humanity's problems stem from man's inability to sit quietly in a room alone.”</i>",
-/* 53 */ "<b>53. 漸 Jiàn — Gradual Unfolding</b><br><i>Cyan (Wind) over Blue (Mountain) • Shared Blue Channel</i><br><br><b>Archetype:</b> The Patient Architect<br>Gentle Cyan breezes sweep across a steady Blue mountain, sharing high clarity for slow, enduring development. Lasting foundations cannot be rushed—honor each natural stage of growth and let quiet consistency carry you forward.<br><br><i><b>Lao Tzu:</b> “Step by step, the silk worm weaves; nothing great is built in haste.”</i><br><br><i><b>Rumi:</b> “Trees grow slowly, yet their roots reach the secret waters.”</i><br><br><i><b>Ovid:</b> “Dripping water hollows out stone, not through force but through persistence.”</i>",
-/* 54 */ "<b>54. 歸妹 Guī Mèi — Navigating Subordinate Roles</b><br><i>Red (Thunder) over Yellow (Lake) • Shared Red Channel</i><br><br><b>Archetype:</b> The Humble Apprentice<br>Impulsive Red energy surges above eager Yellow openness, sharing raw heat without grounding Blue perspective. You do not hold the primary steering wheel in this situation—curb impulsive desires, read long-term consequences, and act with quiet dignity.<br><br><i><b>Lao Tzu:</b> “He who stands on tiptoe does not stand firm; know your place in the cycle.”</i><br><br><i><b>Rumi:</b> “Humility is the staircase to the sky; bow your head to rise.”</i><br><br><i><b>Epictetus:</b> “Remember that you are an actor in a drama, of such a kind as the author pleases to make it.”</i>",
-/* 55 */ "<b>55. 豐 Fēng — Zenith of Radiance</b><br><i>Red (Thunder) over Magenta (Fire) • Shared Red Channel</i><br><br><b>Archetype:</b> The Solar Sovereign<br>Dynamic Red energy amplifies brilliant Magenta light, pushing warmth and visibility to midday peak. Enjoy full abundance without clinging—like the sun at noon, peak brilliance naturally begins its quiet turn toward evening.<br><br><i><b>Lao Tzu:</b> “When work is done, step back; filling to the brim invites overflow.”</i><br><br><i><b>Rumi:</b> “Everything in the universe is within you; ask all from yourself.”</i><br><br><i><b>Horace:</b> “Seize the day, trusting as little as possible in the future.”</i>",
-/* 56 */ "<b>56. 旅 Lǚ — The Conscious Wanderer</b><br><i>Magenta (Fire) over Blue (Mountain) • Shared Blue Channel</i><br><br><b>Archetype:</b> The Pilgrim Traveler<br>Bright Magenta flame moves lightly across a silent Blue mountain, sharing clear awareness without permanent roots. You are passing through unfamiliar territory—stay adaptable, travel light, and treat every encounter with alert courtesy.<br><br><i><b>Lao Tzu:</b> “A good traveler leaves no tracks; move lightly through passing worlds.”</i><br><br><i><b>Rumi:</b> “Travel brings power and love back into your life; be a graceful guest.”</i><br><br><i><b>J.R.R. Tolkien:</b> “Not all those who wander are lost.”</i>",
-/* 57 */ "<b>57. 巽 Xùn — Gentle Penetration</b><br><i>Cyan (Wind) over Cyan (Wind) • Pure Cyan Saturation</i><br><br><b>Archetype:</b> The Subtle Messenger<br>Double-saturated secondary Cyan—cool Green and Blue clarity moving continuously without harsh Red force. Subtle, persistent influence reshapes stone far better than blunt confrontation—clarify your intention and let gentle consistency sink in.<br><br><i><b>Lao Tzu:</b> “The softest things in the world overcome the hardest things in the world.”</i><br><br><i><b>Rumi:</b> “Don't grieve; the breeze at dawn has secrets to tell you.”</i><br><br><i><b>Plutarch:</b> “The mind is not a vessel to be filled, but a fire to be kindled.”</i>",
-/* 58 */ "<b>58. 兌 Duì — Joyful Exchange</b><br><i>Yellow (Lake) over Yellow (Lake) • Pure Yellow Saturation</i><br><br><b>Archetype:</b> The Radiant Companion<br>Double-saturated secondary Yellow—warm Red and Green vitality overflowing in open dialogue and shared delight. True joy comes from authentic connection and mutual encouragement rather than hollow distraction—share your warmth generously.<br><br><i><b>Lao Tzu:</b> “Kindness in words creates confidence; kindness in giving creates love.”</i><br><br><i><b>Rumi:</b> “Joy lives concealed in grief, and laughter blooms where hearts open.”</i><br><br><i><b>Spinoza:</b> “Joy is a man's passage from a lesser to a greater perfection.”</i>",
-/* 59 */ "<b>59. 渙 Huàn — Dissolving Barriers</b><br><i>Cyan (Wind) over Green (Water) • Shared Green Channel</i><br><br><b>Archetype:</b> The Peacemaker<br>Gentle Cyan breezes ripple across deep Green waters, sharing the middle emotional channel to melt rigid ice. Ego walls and hardened resistance are ready to soften—release personal defensiveness and restore open flow.<br><br><i><b>Lao Tzu:</b> “Yielding like melting ice, open like an uncarved valley.”</i><br><br><i><b>Rumi:</b> “Only from the heart can you touch the sky; let the ice melt.”</i><br><br><i><b>Franz Kafka:</b> “A book must be the axe for the frozen sea within us.”</i>",
-/* 60 */ "<b>60. 節 Jié — Wise Boundaries</b><br><i>Green (Water) over Yellow (Lake) • Shared Green Channel</i><br><br><b>Archetype:</b> The Mindful Steward<br>Deep Green waters rest above open Yellow space, sharing the middle channel to give flow a healthy container. Freedom thrives within sustainable limits—create clear, humane rhythms rather than harsh, rigid restrictions.<br><br><i><b>Lao Tzu:</b> “Know when to stop, and you will avoid danger; measure brings peace.”</i><br><br><i><b>Rumi:</b> “Set boundaries with grace; a river needs banks to reach the sea.”</i><br><br><i><b>Epictetus:</b> “No man is free who is not master of himself.”</i>",
-/* 61 */ "<b>61. 中孚 Zhōng Fú — Inner Truth</b><br><i>Cyan (Wind) over Yellow (Lake) • Symmetrical Mirror Frame</i><br><br><b>Archetype:</b> The Sincere Heart<br>Cool Cyan clarity above and warm Yellow openness below frame a spacious Black Yin center—an optical mirror reflecting pure transparency. When outer words match inner sincerity, trust bridges even the widest divide.<br><br><i><b>Lao Tzu:</b> “Sincere words are not grand; the sage trusts deeply and is trusted in return.”</i><br><br><i><b>Rumi:</b> “Either appear as you are, or be as you appear.”</i><br><br><i><b>Mahatma Gandhi:</b> “Happiness is when what you think, what you say, and what you do are in harmony.”</i>",
-/* 62 */ "<b>62. 小過 Xiǎo Guò — Precision in the Small</b><br><i>Red (Thunder) over Blue (Mountain) • Spark Over Stillness</i><br><br><b>Archetype:</b> The Vigilant Bird<br>A single Red pulse stirs above cool Blue stillness, with quiet Black space surrounding the outer edges. Grand leaps are out of step with the moment—keep your head low, honor small details, and move with careful humility.<br><br><i><b>Lao Tzu:</b> “The sage never attempts great things, and thus achieves greatness.”</i><br><br><i><b>Rumi:</b> “Be humble, for you are made of earth; be noble, for you are made of stars.”</i><br><br><i><b>Vincent van Gogh:</b> “Great things are done by a series of small things brought together.”</i>",
-/* 63 */ "<b>63. 既濟 Jì Jì — Dynamic Equilibrium</b><br><i>Green (Water) over Magenta (Fire) • Complementary Contrast</i><br><br><b>Archetype:</b> The Harmonious Guardian<br>True RGB opposites: cool Green (middle channel) balances warm Magenta (Red + Blue), locking every frequency into clear alignment. Everything is in its proper place, yet peak balance is delicate—stay attentive so complacency doesn't unravel what you've achieved.<br><br><i><b>Lao Tzu:</b> “Care at the end as at the beginning, and nothing will fail.”</i><br><br><i><b>Rumi:</b> “Keep walking, though there's no place to get to; balance is living motion.”</i><br><br><i><b>Albert Einstein:</b> “Life is like riding a bicycle. To keep your balance, you must keep moving.”</i>",
-/* 64 */ "<b>64. 未濟 Wèi Jì — The Final Threshold</b><br><i>Magenta (Fire) over Green (Water) • Complementary Contrast</i><br><br><b>Archetype:</b> The Threshold Alchemist<br>Complementary opposites: rising Magenta flame pulls away from sinking Green water, creating vibrant high-contrast tension just before completion. You are inches from a major transition—slow down, sort each detail with precision, and don't celebrate before crossing.<br><br><i><b>Lao Tzu:</b> “People often fail on the very verge of success; remain as careful at the end as at the start.”</i><br><br><i><b>Rumi:</b> “Start walking toward the Beloved, and the path itself unfolds beneath you.”</i><br><br><i><b>T.S. Eliot:</b> “We shall not cease from exploration, and the end of all our exploring will be to arrive where we started and know the place for the first time.”</i>"
+/* 1 */ "<b>1. 乾 Qián — Pure Momentum</b><br><i>White (Heaven) over White (Heaven) • Full-Spectrum Saturation</i><br><br><b>Archetype:</b> The Sovereign Creator<br>All three RGB channels burn at full power, reflecting limitless creative force.",
+/* 2 */ "<b>2. 坤 Kūn — Deep Receptivity</b><br><i>Black (Earth) over Black (Earth) • Pure Void Absorption</i><br><br><b>Archetype:</b> The Great Mother<br>Every RGB channel rests at zero, forming a field of stillness and potential.",
+/* 3 */ "<b>3. 屯 Zhūn — Initial Friction</b><br><i>Green (Water) over Red (Thunder) • Dual Primary Tension</i><br><br><b>Archetype:</b> The Pioneer in the Wilderness<br>Fluid Green depth sits above a first Red spark of life.",
+/* 4 */ "<b>4. 蒙 Méng — Beginner's Mind</b><br><i>Blue (Mountain) over Green (Water) • Dual Primary Focus</i><br><br><b>Archetype:</b> The Seeker & The Wise Mentor<br>Cool Blue stillness contains the restless current of Green.",
+/* 5 */ "<b>5. 需 Xū — Nourishing Patience</b><br><i>Green (Water) over White (Heaven) • Light Beneath Depth</i><br><br><b>Archetype:</b> The Patient Strategist<br>Full-spectrum White light gathers beneath the deep Green current.",
+/* 6 */ "<b>6. 訟 Sòng — Inner & Outer Conflict</b><br><i>White (Heaven) over Green (Water) • Light Above Depth</i><br><br><b>Archetype:</b> The Mediator & The Adversary<br>Bright White force presses against the depths of Green.",
+/* 7 */ "<b>7. 師 Shī — Disciplined Focus</b><br><i>Black (Earth) over Green (Water) • Void Containing Flow</i><br><br><b>Archetype:</b> The Grounded Commander<br>Vast Black receptivity surrounds a focused Green current.",
+/* 8 */ "<b>8. 比 Bǐ — Magnetic Alignment</b><br><i>Green (Water) over Black (Earth) • Flow Over Void</i><br><br><b>Archetype:</b> The Devoted Ally<br>Nourishing Green water flows naturally across open Black space.",
+/* 9 */ "<b>9. 小畜 Xiǎo Chù — Subtle Restraint</b><br><i>Cyan (Wind) over White (Heaven) • Shared Green & Blue Channels</i><br><br><b>Archetype:</b> The Patient Gardener<br>Penetrating Cyan breath begins to temper the brilliance of Heaven.",
+/* 10 */ "<b>10. 履 Lǚ — Mindful Treading</b><br><i>White (Heaven) over Yellow (Lake) • Shared Red & Green Channels</i><br><br><b>Archetype:</b> The Graceful Acrobat<br>Radiant White clarity rests above warm Yellow openness.",
+/* 11 */ "<b>11. 泰 Tài — Effortless Flow</b><br><i>Black (Earth) over White (Heaven) • Complementary Polarity</i><br><br><b>Archetype:</b> The Harmonizer (Anima & Animus in Union)<br>Heavy Black receptivity meets the full light of Heaven.",
+/* 12 */ "<b>12. 否 Pǐ — Creative Stagnation</b><br><i>White (Heaven) over Black (Earth) • Polarized Separation</i><br><br><b>Archetype:</b> The Hermit in Retreat<br>Full-spectrum White rises away from the quiet Black earth.",
+/* 13 */ "<b>13. 同人 Tóng Rén — Shared Vision</b><br><i>White (Heaven) over Magenta (Fire) • Shared Red & Blue Channels</i><br><br><b>Archetype:</b> The Kindred Spirit<br>Full White light illuminates the vivid Magenta flame.",
+/* 14 */ "<b>14. 大有 Dà Yǒu — Radiant Abundance</b><br><i>Magenta (Fire) over White (Heaven) • Shared Red & Blue Channels</i><br><br><b>Archetype:</b> The Benevolent Steward<br>Brilliant Magenta flame rises into the full light of Heaven.",
+/* 15 */ "<b>15. 謙 Qiān — Quiet Mastery</b><br><i>Black (Earth) over Blue (Mountain) • Void Over Stillness</i><br><br><b>Archetype:</b> The Humble Sage<br>Open Black simplicity rests over cool Blue awareness.",
+/* 16 */ "<b>16. 豫 Yù — Resonant Enthusiasm</b><br><i>Red (Thunder) over Black (Earth) • Spark Over Void</i><br><br><b>Archetype:</b> The Inspiring Bard<br>A vibrant Red pulse breaks out across the receptive Black earth.",
+/* 17 */ "<b>17. 隨 Suí — Adaptive Flow</b><br><i>Yellow (Lake) over Red (Thunder) • Shared Red Channel</i><br><br><b>Archetype:</b> The Shape-Shifter<br>Joyful Yellow openness rides atop energetic Red.",
+/* 18 */ "<b>18. 蠱 Gǔ — Repairing the Shadow</b><br><i>Blue (Mountain) over Cyan (Wind) • Shared Blue Channel</i><br><br><b>Archetype:</b> The Inner Alchemist<br>Still Blue awareness looks down on the subtle movement of Cyan.",
+/* 19 */ "<b>19. 臨 Lín — Rising Influence</b><br><i>Black (Earth) over Yellow (Lake) • Void Over Warmth</i><br><br><b>Archetype:</b> The Generous Mentor<br>Receptive Black space welcomes warm Yellow light.",
+/* 20 */ "<b>20. 觀 Guān — Contemplative Vision</b><br><i>Cyan (Wind) over Black (Earth) • Clarity Over Void</i><br><br><b>Archetype:</b> The Detached Observer<br>High Cyan clarity sweeps cleanly across Black space.",
+/* 21 */ "<b>21. 噬嗑 Shì Kè — Decisive Breakthrough</b><br><i>Magenta (Fire) over Red (Thunder) • Shared Red Channel</i><br><br><b>Archetype:</b> The Truth-Seeker<br>Sharp Magenta illumination cuts through the Red spark.",
+/* 22 */ "<b>22. 賁 Bì — Essential Form</b><br><i>Blue (Mountain) over Magenta (Fire) • Shared Blue Channel</i><br><br><b>Archetype:</b> The Aesthetic Artisan<br>Cool Blue structure frames glowing Magenta.",
+/* 23 */ "<b>23. 剝 Bō — Graceful Release</b><br><i>Blue (Mountain) over Black (Earth) • Stillness Over Void</i><br><br><b>Archetype:</b> The Stoic Minimalist<br>A single cool Blue ridge rests above Black stillness.",
+/* 24 */ "<b>24. 復 Fù — The Turning Point</b><br><i>Black (Earth) over Red (Thunder) • Void Over Fresh Spark</i><br><br><b>Archetype:</b> The Reborn Traveler<br>Beneath vast Black stillness, a fresh Red spark returns.",
+/* 25 */ "<b>25. 無妄 Wú Wàng — Innocent Action</b><br><i>White (Heaven) over Red (Thunder) • Light Over Pure Spark</i><br><br><b>Archetype:</b> The Spontaneous Child<br>Full-spectrum White clarity surrounds an innocent Red impulse.",
+/* 26 */ "<b>26. 大畜 Dà Chù — Stored Power</b><br><i>Blue (Mountain) over White (Heaven) • Stillness Containing Light</i><br><br><b>Archetype:</b> The Disciplined Master<br>Cool Blue restraint contains the brilliance of Heaven.",
+/* 27 */ "<b>27. 頤 Yí — Conscious Nourishment</b><br><i>Blue (Mountain) over Red (Thunder) • Stillness Framing Spark</i><br><br><b>Archetype:</b> The Mindful Caretaker<br>Cool Blue stillness cares for the Red spark within.",
+/* 28 */ "<b>28. 大過 Dà Guò — Critical Load</b><br><i>Yellow (Lake) over Cyan (Wind) • Shared Green Channel</i><br><br><b>Archetype:</b> The Rebel Crossing the Bridge<br>Warm Yellow and cool Cyan share a channel under pressure.",
+/* 29 */ "<b>29. 坎 Kǎn — Navigating the Abyss</b><br><i>Green (Water) over Green (Water) • Pure Green Saturation</i><br><br><b>Archetype:</b> The Depth Explorer<br>Doubled Green primary light invites courage in the depths.",
+/* 30 */ "<b>30. 離 Lí — Lucid Flame</b><br><i>Magenta (Fire) over Magenta (Fire) • Pure Magenta Saturation</i><br><br><b>Archetype:</b> The Illuminated Visionary<br>Doubled Magenta secondary light burns with lucid intensity.",
+/* 31 */ "<b>31. 咸 Xián — Magnetic Resonance</b><br><i>Yellow (Lake) over Blue (Mountain) • Complementary Contrast</i><br><br><b>Archetype:</b> The Attuned Lover<br>True RGB opposites: warm Yellow and cool Blue meet in resonance.",
+/* 32 */ "<b>32. 恆 Héng — Enduring Rhythm</b><br><i>Red (Thunder) over Cyan (Wind) • Complementary Contrast</i><br><br><b>Archetype:</b> The Steadfast Craftsman<br>Complementary opposites: active Red and calm Cyan sustain a rhythm.",
+/* 33 */ "<b>33. 遯 Dùn — Strategic Retreat</b><br><i>White (Heaven) over Blue (Mountain) • Light Over Stillness</i><br><br><b>Archetype:</b> The Wise Strategist<br>Full-spectrum White rises clearly above Blue stillness.",
+/* 34 */ "<b>34. 大壯 Dà Zhuàng — Channeling Power</b><br><i>Red (Thunder) over White (Heaven) • Spark Over Light</i><br><br><b>Archetype:</b> The Noble Warrior<br>Raw Red energy surges atop full-spectrum light.",
+/* 35 */ "<b>35. 晉 Jìn — Dawn of Clarity</b><br><i>Magenta (Fire) over Black (Earth) • Radiance Over Void</i><br><br><b>Archetype:</b> The Rising Sun<br>Vibrant Magenta light rises effortlessly from Black earth.",
+/* 36 */ "<b>36. 明夷 Míng Yí — Veiled Light</b><br><i>Black (Earth) over Magenta (Fire) • Void Over Radiance</i><br><br><b>Archetype:</b> The Underground Keeper<br>Heavy Black earth covers glowing Magenta light.",
+/* 37 */ "<b>37. 家人 Jiā Rén — Inner Sanctuary</b><br><i>Cyan (Wind) over Magenta (Fire) • Shared Blue Channel</i><br><br><b>Archetype:</b> The Hearth-Keeper<br>Gentle Cyan clarity circulates around the warm Magenta hearth.",
+/* 38 */ "<b>38. 睽 Kuí — Creative Divergence</b><br><i>Magenta (Fire) over Yellow (Lake) • Shared Red Channel</i><br><br><b>Archetype:</b> The Individualist<br>Rising Magenta flame pulls upward from joyful Yellow.",
+/* 39 */ "<b>39. 蹇 Jiǎn — Wise Detour</b><br><i>Green (Water) over Blue (Mountain) • Dual Primary Stillness</i><br><br><b>Archetype:</b> The Reflective Pilgrim<br>Deep Green currents pool against Blue stillness.",
+/* 40 */ "<b>40. 解 Xiè — Sweet Release</b><br><i>Red (Thunder) over Green (Water) • Dual Primary Awakening</i><br><br><b>Archetype:</b> The Liberator<br>A clean Red spark breaks above cool Green depths.",
+/* 41 */ "<b>41. 損 Sǔn — Intentional Simplification</b><br><i>Blue (Mountain) over Yellow (Lake) • Complementary Contrast</i><br><br><b>Archetype:</b> The Ascetic Artist<br>True RGB opposites meet as Blue stillness and Yellow openness.",
+/* 42 */ "<b>42. 益 Yì — Generous Expansion</b><br><i>Cyan (Wind) over Red (Thunder) • Complementary Contrast</i><br><br><b>Archetype:</b> The Benefactor<br>Complementary opposites: penetrating Cyan meets a Red spark.",
+/* 43 */ "<b>43. 夬 Guài — Resolute Breakthrough</b><br><i>Yellow (Lake) over White (Heaven) • Shared Red & Green Channels</i><br><br><b>Archetype:</b> The Truth-Speaker<br>Bright Yellow openness cuts through the full light of Heaven.",
+/* 44 */ "<b>44. 姤 Gòu — Unexpected Encounter</b><br><i>White (Heaven) over Cyan (Wind) • Shared Green & Blue Channels</i><br><br><b>Archetype:</b> The Temptress & The Watchful Sage<br>Full-spectrum light encounters the subtle breath of Cyan.",
+/* 45 */ "<b>45. 萃 Cuì — Magnetic Gathering</b><br><i>Yellow (Lake) over Black (Earth) • Warmth Over Void</i><br><br><b>Archetype:</b> The Community Builder<br>Joyful Yellow openness gathers at the edge of Black space.",
+/* 46 */ "<b>46. 升 Shēng — Organic Ascent</b><br><i>Black (Earth) over Cyan (Wind) • Void Over Rising Clarity</i><br><br><b>Archetype:</b> The Steady Climber<br>Receptive Black soil shelters a rising Cyan breeze.",
+/* 47 */ "<b>47. 困 Kùn — The Crucible</b><br><i>Yellow (Lake) over Green (Water) • Shared Green Channel</i><br><br><b>Archetype:</b> The Resilient Pilgrim<br>Warm Yellow water drains into deep Green; resilience is forged.",
+/* 48 */ "<b>48. 井 Jǐng — The Unfailing Source</b><br><i>Green (Water) over Cyan (Wind) • Shared Green Channel</i><br><br><b>Archetype:</b> The Keeper of the Well<br>Deep Green water rises through clear Cyan currents.",
+/* 49 */ "<b>49. 革 Gé — Radical Transformation</b><br><i>Yellow (Lake) over Magenta (Fire) • Shared Red Channel</i><br><br><b>Archetype:</b> The Revolutionary Alchemist<br>Warm Yellow waters meet Magenta flame, signaling transformation.",
+/* 50 */ "<b>50. 鼎 Dǐng — Sacred Alchemy</b><br><i>Magenta (Fire) over Cyan (Wind) • Shared Blue Channel</i><br><br><b>Archetype:</b> The Master Alchemist<br>Radiant Magenta flame burns atop nourishing Cyan breath.",
+/* 51 */ "<b>51. 震 Zhèn — Electric Awakening</b><br><i>Red (Thunder) over Red (Thunder) • Pure Red Saturation</i><br><br><b>Archetype:</b> The Awakener<br>Double-saturated primary Red—pure bold energy.",
+/* 52 */ "<b>52. 艮 Gèn — Sacred Stillness</b><br><i>Blue (Mountain) over Blue (Mountain) • Pure Blue Saturation</i><br><br><b>Archetype:</b> The Contemplative Monk<br>Double-saturated primary Blue rests in deep stillness.",
+/* 53 */ "<b>53. 漸 Jiàn — Gradual Unfolding</b><br><i>Cyan (Wind) over Blue (Mountain) • Shared Blue Channel</i><br><br><b>Archetype:</b> The Patient Architect<br>Gentle Cyan breezes sweep across a stable Blue foundation.",
+/* 54 */ "<b>54. 歸妹 Guī Mèi — Navigating Subordinate Roles</b><br><i>Red (Thunder) over Yellow (Lake) • Shared Red Channel</i><br><br><b>Archetype:</b> The Humble Apprentice<br>Impulsive Red energy meets the openness of Yellow.",
+/* 55 */ "<b>55. 豐 Fēng — Zenith of Radiance</b><br><i>Red (Thunder) over Magenta (Fire) • Shared Red Channel</i><br><br><b>Archetype:</b> The Solar Sovereign<br>Dynamic Red energy amplifies bright Magenta radiance.",
+/* 56 */ "<b>56. 旅 Lǚ — The Conscious Wanderer</b><br><i>Magenta (Fire) over Blue (Mountain) • Shared Blue Channel</i><br><br><b>Archetype:</b> The Pilgrim Traveler<br>Bright Magenta flame moves through Blue stillness.",
+/* 57 */ "<b>57. 巽 Xùn — Gentle Penetration</b><br><i>Cyan (Wind) over Cyan (Wind) • Pure Cyan Saturation</i><br><br><b>Archetype:</b> The Subtle Messenger<br>Double-saturated secondary Cyan—gentle force moves everywhere.",
+/* 58 */ "<b>58. 兌 Duì — Joyful Exchange</b><br><i>Yellow (Lake) over Yellow (Lake) • Pure Yellow Saturation</i><br><br><b>Archetype:</b> The Radiant Companion<br>Double-saturated secondary Yellow glows with shared joy.",
+/* 59 */ "<b>59. 渙 Huàn — Dissolving Barriers</b><br><i>Cyan (Wind) over Green (Water) • Shared Green Channel</i><br><br><b>Archetype:</b> The Peacemaker<br>Gentle Cyan breezes ripple across deep Green waters.",
+/* 60 */ "<b>60. 節 Jié — Wise Boundaries</b><br><i>Green (Water) over Yellow (Lake) • Shared Green Channel</i><br><br><b>Archetype:</b> The Mindful Steward<br>Deep Green waters rest above open Yellow banks.",
+/* 61 */ "<b>61. 中孚 Zhōng Fú — Inner Truth</b><br><i>Cyan (Wind) over Yellow (Lake) • Symmetrical Mirror Frame</i><br><br><b>Archetype:</b> The Sincere Heart<br>Cool Cyan clarity above and warm Yellow below form an open center.",
+/* 62 */ "<b>62. 小過 Xiǎo Guò — Precision in the Small</b><br><i>Red (Thunder) over Blue (Mountain) • Spark Over Stillness</i><br><br><b>Archetype:</b> The Vigilant Bird<br>A single Red pulse rises from focused Blue stillness.",
+/* 63 */ "<b>63. 既濟 Jì Jì — Dynamic Equilibrium</b><br><i>Green (Water) over Magenta (Fire) • Complementary Contrast</i><br><br><b>Archetype:</b> The Harmonious Guardian<br>True RGB opposites balance deep Green and radiant Magenta.",
+/* 64 */ "<b>64. 未濟 Wèi Jì — The Final Threshold</b><br><i>Magenta (Fire) over Green (Water) • Complementary Contrast</i><br><br><b>Archetype:</b> The Threshold Alchemist<br>Complementary opposites mark the threshold between ending and beginning."
 ];
 
-  const extraQuotes = [
-    /* 1. Qian */ [
-      "<b>Marcus Aurelius:</b> “You have power over your mind—not outside events. Realize this, and you will find strength.”",
-      "<b>Plato:</b> “The first and greatest victory is to conquer yourself.”",
-      "<b>Sri Aurobindo:</b> “All life is yoga—a slow, progressive awakening of consciousness.”"
-    ],
-    /* 2. Kun (Tesla anchored here) */ [
-      "<b>Nikola Tesla:</b> “My brain is only a receiver, in the Universe there is a core from which we obtain knowledge, strength and inspiration.”",
-      "<b>Simone Weil:</b> “Attention is the rarest and purest form of generosity.”",
-      "<b>Meister Eckhart:</b> “Nothing in all creation is so like God as stillness.”"
-    ],
-        /* 3. Zhun — Initial Friction */ [
-      "<b>Friedrich Nietzsche:</b> “One must still have chaos in oneself to be able to give birth to a dancing star.”",
-      "<b>Terence McKenna:</b> “Nature loves courage. You make the commitment and nature will respond to that commitment by removing impossible obstacles.”",
-      "<b>Carl Jung:</b> “There is no coming to consciousness without pain.”"
-    ],
-    /* 4. Meng — Beginner's Mind */ [
-      "<b>Socrates:</b> “The only true wisdom is in knowing you know nothing.”",
-      "<b>Dogen:</b> “If you cannot find the truth right where you are, where else do you expect to find it?”",
-      "<b>Jiddu Krishnamurti:</b> “The ability to observe without evaluating is the highest form of intelligence.”"
-    ],
-    /* 5. Xu — Nourishing Patience */ [
-      "<b>Simone Weil:</b> “Attention is the rarest and purest form of generosity.”",
-      "<b>Hermann Hesse:</b> “Have patience with everything that remains unsolved in your heart.”",
-      "<b>Seneca:</b> “All cruelty springs from weakness; true strength knows how to wait.”"
-    ],
-    /* 6. Song — Conflict */ [
-      "<b>Epictetus:</b> “It is not events that disturb people, it is their judgments concerning them.”",
-      "<b>Niels Bohr:</b> “The opposite of a fact is falsehood, but the opposite of one profound truth may very well be another profound truth.”",
-      "<b>Baruch Spinoza:</b> “Peace is not the absence of war, it is a virtue, a state of mind, a disposition for benevolence.”"
-    ],
-    /* 7. Shi — Disciplined Focus */ [
-      "<b>Patanjali:</b> “When you are inspired by some great purpose, all your thoughts break their bonds.”",
-      "<b>Marcus Aurelius:</b> “Concentrate every minute like a Roman on doing what is in front of you with precise and serious dignity.”",
-      "<b>Pythagoras:</b> “Choose rather to be strong of soul than strong of body.”"
-    ],
-    /* 8. Bi — Magnetic Alignment */ [
-      "<b>Aristotle:</b> “Friendship is a single soul dwelling in two bodies.”",
-      "<b>Kahlil Gibran:</b> “And in the sweetness of friendship let there be laughter, and sharing of pleasures.”",
-      "<b>Ibn Arabi:</b> “My heart has become capable of every form: it is a pasture for gazelles and a convent for Christian monks.”"
-    ],
-    /* 9. Xiao Chu — Subtle Restraint */ [
-      "<b>Confucius:</b> “It does not matter how slowly you go as long as you do not stop.”",
-      "<b>Zeno of Citium:</b> “Well-being is realized by small steps, but is truly no small thing.”",
-      "<b>Leonardo da Vinci:</b> “Details make perfection, and perfection is not a detail.”"
-    ],
-    /* 10. Lu — Mindful Treading */ [
-      "<b>Thich Nhat Hanh:</b> “Walk as if you are kissing the Earth with your feet.”",
-      "<b>Zhuangzi:</b> “Easy is right. Begin right and you are easy.”",
-      "<b>Stuart Wilde:</b> “Walk softly through the world and let your quiet presence speak louder than force.”"
-    ],
-    /* 11. Tai — Effortless Flow */ [
-      "<b>Alan Watts:</b> “The only way to make sense out of change is to plunge into it, move with it, and join the dance.”",
-      "<b>Heraclitus:</b> “Everything flows, and nothing abides; everything gives way, and nothing stays fixed.”",
-      "<b>Hafez:</b> “The sun never says to the earth, ‘You owe me.’ Look what happens with a love like that—it lights the whole sky.”"
-    ],
-    /* 12. Pi — Creative Stagnation */ [
-      "<b>Seneca:</b> “Retire into yourself as much as possible; associate with those who will make a better man of you.”",
-      "<b>Arthur Schopenhauer:</b> “A man can be himself only so long as he is alone; if he does not love solitude, he will not love freedom.”",
-      "<b>John of the Cross:</b> “In the dark night of the soul, bright flows the river of God.”"
-    ],
-    /* 13. Tong Ren — Shared Vision */ [
-      "<b>Erwin Schrödinger:</b> “The total number of minds in the universe is one. In fact, consciousness is a singular phasing within all beings.”",
-      "<b>Kabir:</b> “The river that flows in you also flows in me.”",
-      "<b>Gottfried Wilhelm Leibniz:</b> “Each monad is a living mirror of the entire universe from its own unique perspective.”"
-    ],
-    /* 14. Da You — Radiant Abundance */ [
-      "<b>Epicurus:</b> “Wealth consists not in having great possessions, but in having few wants.”",
-      "<b>St. Francis of Assisi:</b> “For it is in giving that we receive.”",
-      "<b>Richard Bach:</b> “The simplest questions are the most profound. Where were you born? Where is your home? Where are you going?”"
-    ],
-    /* 15. Qian — Quiet Mastery */ [
-      "<b>Diogenes of Sinope:</b> “He has the most who is most content with the least.”",
-      "<b>Michel de Montaigne:</b> “On the highest throne in the world, we still sit only on our own bottom.”",
-      "<b>Adi Shankara:</b> “When the ego drops away, the silent infinite shines forth effortlessly.”"
-    ],
-    /* 16. Yu — Resonant Enthusiasm */ [
-      "<b>Ralph Waldo Emerson:</b> “Nothing great was ever achieved without enthusiasm.”",
-      "<b>Pythagoras:</b> “There is geometry in the humming of the strings; there is music in the spacing of the spheres.”",
-      "<b>Nikola Tesla:</b> “If you want to find the secrets of the universe, think in terms of energy, frequency and vibration.”"
-    ],
-        /* 17. Sui — Following */ [
-      "<b>Zhuangzi:</b> “Flow with whatever may happen and let your mind be free.”",
-      "<b>Alan Watts:</b> “You are an aperture through which the universe is looking at and exploring itself.”",
-      "<b>Marcus Aurelius:</b> “Adapt yourself to the things among which your lot has been cast.”"
-    ],
-    /* 18. Gu — Work on What Has Been Spoiled */ [
-      "<b>Carl Jung:</b> “Until you make the unconscious conscious, it will direct your life and you will call it fate.”",
-      "<b>Siddhartha Gautama (The Buddha):</b> “Holding on to anger is like grasping a hot coal with the intent of throwing it at someone else; you are the one who gets burned.”",
-      "<b>Søren Kierkegaard:</b> “Anxiety is the dizziness of freedom—face what has decayed and choose anew.”"
-    ],
-    /* 19. Lin — Approach */ [
-      "<b>Kahlil Gibran:</b> “Your daily life is your temple and your religion. Whenever you enter into it take with you your all.”",
-      "<b>Confucius:</b> “Real knowledge is to know the extent of one's ignorance.”",
-      "<b>Helena Blavatsky:</b> “Every step forward in light reveals a wider horizon of responsibility.”"
-    ],
-    /* 20. Guan — Contemplation */ [
-      "<b>Dogen:</b> “To study the Way is to study the self; to study the self is to forget the self.”",
-      "<b>Parmenides:</b> “Look steadfastly with your mind at things absent as if they were present.”",
-      "<b>Leonardo da Vinci:</b> “To develop a complete mind: study the science of art; study the art of science. Learn how to see.”"
-    ],
-    /* 21. Shi He — Biting Through */ [
-      "<b>Ibn Rushd (Averroes):</b> “Ignorance leads to fear, fear leads to hatred, and hatred leads to violence.”",
-      "<b>Galileo Galilei:</b> “All truths are easy to understand once they are discovered; the point is to discover them.”",
-      "<b>Immanuel Kant:</b> “Sapere aude! Have the courage to use your own understanding.”"
-    ],
-    /* 22. Bi — Grace */ [
-      "<b>Plotinus:</b> “Never did eye see the sun unless it had first become sunlike.”",
-      "<b>Friedrich Nietzsche:</b> “We have art in order not to die of the truth.”",
-      "<b>Hafez:</b> “I wish I could show you, when you are lonely or in darkness, the astonishing light of your own being.”"
-    ],
-    /* 23. Bo — Splitting Apart */ [
-      "<b>Meister Eckhart:</b> “The spiritual life is not a matter of adding something, but of stripping away everything that is not essential.”",
-      "<b>Nagarjuna:</b> “When all forms dissolve into emptiness, nothing is lost—only illusion falls away.”",
-      "<b>Stuart Wilde:</b> “Let go of everything that weighs down your energy field; lightness is your natural state.”"
-    ],
-    /* 24. Fu — Return */ [
-      "<b>Heraclitus:</b> “The way up and the way down are one and the same.”",
-      "<b>Henry David Thoreau:</b> “It is never too late to give up your prejudices and return to the morning of your life.”",
-      "<b>Hermann Hesse:</b> “Every true path leads homeward—back to the quiet center within.”"
-    ],
-    /* 25. Wu Wang — Innocence */ [
-      "<b>Bodhidharma:</b> “Not thinking about anything is Zen. Once you know this, walking, sitting, or lying down, everything you do is Zen.”",
-      "<b>Richard Bach:</b> “Argue for your limitations, and sure enough they're yours.”",
-      "<b>Mirabai:</b> “Why cling to the cage when the sky has always been open?”"
-    ],
-    /* 26. Da Chu — Great Taming */ [
-      "<b>Immanuel Kant:</b> “Two things fill the mind with ever new and increasing admiration: the starry heavens above me and the moral law within me.”",
-      "<b>Patanjali:</b> “Yoga is the cessation of the fluctuations of the mind.”",
-      "<b>Ruđer Bošković:</b> “Great power resides in the delicate equilibrium between attraction and repulsion.”"
-    ],
-    /* 27. Yi — Nourishment */ [
-      "<b>Ibn Sina (Avicenna):</b> “The knowledge of anything, since all things have causes, is not acquired or complete unless it is known by its causes.”",
-      "<b>Epictetus:</b> “First say to yourself what you would be; and then do what you have to do.”",
-      "<b>Thich Nhat Hanh:</b> “We are what we consume—with our bodies, our senses, and our consciousness.”"
-    ],
-    /* 28. Da Guo — Great Excess */ [
-      "<b>Buckminster Fuller:</b> “You never change things by fighting the existing reality. To change something, build a new model that makes the existing model obsolete.”",
-      "<b>Søren Kierkegaard:</b> “To dare is to lose one's footing momentarily. Not to dare is to lose oneself.”",
-      "<b>Terence McKenna:</b> “The syntactical nature of reality, the real secret of magic, is that the world is made of words.”"
-    ],
-    /* 29. Kan — The Abysmal (Water) */ [
-      "<b>John of the Cross:</b> “In order to arrive at what you do not know, you must go by a way which is the way of ignorance.”",
-      "<b>Carl Jung:</b> “One does not become enlightened by imagining figures of light, but by making the darkness conscious.”",
-      "<b>Siddhartha Gautama (The Buddha):</b> “Drop by drop is the water pot filled; likewise, the wise one gathers strength little by little.”"
-    ],
-    /* 30. Li — The Clinging (Fire) */ [
-      "<b>Al-Ghazali:</b> “Knowledge without action is wastefulness and action without knowledge is foolishness.”",
-      "<b>Heraclitus:</b> “This cosmos is an ever-living fire, kindling in measures and going out in measures.”",
-      "<b>Sri Aurobindo:</b> “Let your mind be a clear flame that illuminates without consuming.”"
-    ],
-    /* 31. Xian — Influence */ [
-      "<b>Hafez:</b> “Even after all this time, the sun never says to the earth, ‘You owe me.’”",
-      "<b>Ibn Arabi:</b> “Love is the religion I follow; wherever Love’s camels turn, that is my faith.”",
-      "<b>Kahlil Gibran:</b> “Love gives naught but itself and takes naught but from itself.”"
-    ],
-    /* 32. Heng — Duration */ [
-      "<b>Baruch Spinoza:</b> “All things excellent are as difficult as they are rare.”",
-      "<b>Aristotle:</b> “We are what we repeatedly do. Excellence, then, is not an act, but a habit.”",
-      "<b>Isaac Newton:</b> “If I have seen further, it is by standing steadily upon the shoulders of giants.”"
-    ],
-        /* 33. Dun — Retreat */ [
-      "<b>Henry David Thoreau:</b> “I went to the woods because I wished to live deliberately, to front only the essential facts of life.”",
-      "<b>Seneca:</b> “Withdraw into yourself as far as you can; associate with those who will make a better person of you.”",
-      "<b>Hermann Hesse:</b> “Within you there is a stillness and a sanctuary to which you can retreat at any time and be yourself.”"
-    ],
-    /* 34. Da Zhuang — Great Power */ [
-      "<b>Zeno of Citium:</b> “Well-being is realized by small steps, but is truly no small thing.”",
-      "<b>Plato:</b> “The measure of a man is what he does with power.”",
-      "<b>Nikola Tesla:</b> “Our virtues and our failings are inseparable, like force and matter. When they separate, man is no more.”"
-    ],
-    /* 35. Jin — Progress */ [
-      "<b>Sri Aurobindo:</b> “All life is yoga—a slow, progressive awakening of consciousness.”",
-      "<b>Ralph Waldo Emerson:</b> “The only person you are destined to become is the person you decide to be.”",
-      "<b>Helena Blavatsky:</b> “The soul of man is immortal, and its future is the future of a thing whose growth and splendor have no limit.”"
-    ],
-    /* 36. Ming Yi — Darkening of the Light */ [
-      "<b>Rabi'a al-Adawiyya:</b> “O Lord, if I worship You because of Fear of Hell, then burn me in Hell; if I worship You because I desire Paradise, then exclude me from Paradise.”",
-      "<b>Simone Weil:</b> “Extreme purity of heart can endure extreme darkness without losing its inner flame.”",
-      "<b>Epictetus:</b> “No man is free who is not master of himself.”"
-    ],
-    /* 37. Jia Ren — The Family */ [
-      "<b>St. Francis of Assisi:</b> “Start by doing what is necessary; then do what is possible; and suddenly you are doing the impossible.”",
-      "<b>Confucius:</b> “The strength of a nation derives from the integrity of the home.”",
-      "<b>Thich Nhat Hanh:</b> “When you love someone, the best thing you can offer is your presence.”"
-    ],
-    /* 38. Kui — Opposition */ [
-      "<b>Niels Bohr:</b> “The opposite of a fact is falsehood, but the opposite of one profound truth may very well be another profound truth.”",
-      "<b>Carl Jung:</b> “Everything that irritates us about others can lead us to an understanding of ourselves.”",
-      "<b>Heraclitus:</b> “Opposition brings concord; out of discord comes the fairest harmony.”"
-    ],
-    /* 39. Jian — Obstruction */ [
-      "<b>Siddhartha Gautama (The Buddha):</b> “Pain is inevitable; suffering is optional.”",
-      "<b>Marcus Aurelius:</b> “The impediment to action advances action. What stands in the way becomes the way.”",
-      "<b>Richard Bach:</b> “What the caterpillar calls the end of the world, the master calls a butterfly.”"
-    ],
-    /* 40. Xie — Deliverance */ [
-      "<b>Jiddu Krishnamurti:</b> “It is no measure of health to be well adjusted to a profoundly sick society.”",
-      "<b>Alan Watts:</b> “Trying to define yourself is like trying to bite your own teeth.”",
-      "<b>Meister Eckhart:</b> “Suddenly you become aware that you have been carrying a burden you no longer need to hold.”"
-    ],
-    /* 41. Sun — Decrease */ [
-      "<b>Arthur Schopenhauer:</b> “A man can be himself only so long as he is alone; if he does not love solitude, he will not love freedom.”",
-      "<b>Diogenes of Sinope:</b> “It is the privilege of the gods to want nothing, and of godlike men to want little.”",
-      "<b>Epicurus:</b> “Do not spoil what you have by desiring what you have not.”"
-    ],
-    /* 42. Yi — Increase */ [
-      "<b>Leonardo da Vinci:</b> “Learning never exhausts the mind.”",
-      "<b>Kahlil Gibran:</b> “You give but little when you give of your possessions. It is when you give of yourself that you truly give.”",
-      "<b>Buckminster Fuller:</b> “Every time I spend my energy on what uplifts everyone, the whole system multiplies.”"
-    ],
-    /* 43. Guai — Breakthrough */ [
-      "<b>Galileo Galilei:</b> “You cannot teach a man anything; you can only help him find it within himself.”",
-      "<b>Friedrich Nietzsche:</b> “Whoever fights monsters should see to it that in the process he does not become a monster.”",
-      "<b>Terence McKenna:</b> “You are an explorer, and you represent our species, and the greatest good you can do is to bring back a new idea.”"
-    ],
-    /* 44. Gou — Coming to Meet */ [
-      "<b>Terence McKenna:</b> “Nature loves courage. You make the commitment and nature will respond to that commitment by removing impossible obstacles.”",
-      "<b>Stuart Wilde:</b> “Pay attention to the subtle whispers of energy before they turn into thunder.”",
-      "<b>Zhuangzi:</b> “The mind of the perfect sage is like a mirror—it grasps nothing, it refuses nothing.”"
-    ],
-    /* 45. Cui — Gathering Together */ [
-      "<b>Kabir:</b> “Wherever you are is the entry point.”",
-      "<b>Pythagoras:</b> “Friends share all things in common, and harmony binds many into one.”",
-      "<b>Plotinus:</b> “All beings are drawn together toward the One from which they overflow.”"
-    ],
-    /* 46. Sheng — Pushing Upward */ [
-      "<b>Hermann Hesse:</b> “Within you there is a stillness and a sanctuary to which you can retreat at any time and be yourself.”",
-      "<b>Dogen:</b> “A single step taken in mindfulness ascends the highest mountain.”",
-      "<b>Baruch Spinoza:</b> “The highest activity a human being can attain is learning for understanding, because to understand is to be free.”"
-    ],
-    /* 47. Kun — Oppression (Exhaustion) */ [
-      "<b>Søren Kierkegaard:</b> “Life can only be understood backwards; but it must be lived forwards.”",
-      "<b>John of the Cross:</b> “When the well runs dry on the surface, dig deeper until you strike living water.”",
-      "<b>Socrates:</b> “He who is not contented with what he has, would not be contented with what he would like to have.”"
-    ],
-    /* 48. Jing — The Well */ [
-      "<b>Adi Shankara:</b> “The world is unreal; Brahman alone is real; the world is Brahman.”",
-      "<b>Farid ud-Din Attar:</b> “Dive into the ocean of your own heart; the pearl you seek has always rested there.”",
-      "<b>Erwin Schrödinger:</b> “Consciousness cannot be accounted for in physical terms, for consciousness is absolutely fundamental.”"
-    ],
-        /* 49. Ge — Revolution */ [
-      "<b>Isaac Newton:</b> “Truth is ever to be found in simplicity, and not in the multiplicity and confusion of things.”",
-      "<b>Buckminster Fuller:</b> “To change something, build a new model that makes the existing model obsolete.”",
-      "<b>Jiddu Krishnamurti:</b> “It is only when the mind is free from the old that it meets everything anew.”"
-    ],
-    /* 50. Ding — The Cauldron */ [
-      "<b>Helena Blavatsky:</b> “There is no religion higher than truth.”",
-      "<b>Ibn Sina (Avicenna):</b> “The soul is refined in the crucible of knowledge until it reflects pure light.”",
-      "<b>Al-Ghazali:</b> “To purify the heart is to turn base lead into living gold.”"
-    ],
-    /* 51. Zhen — The Arousing */ [
-      "<b>Ruđer Bošković:</b> “The ultimate elements of matter are indivisible, non-extended points endowed with forces of attraction and repulsion.”",
-      "<b>Nikola Tesla:</b> “If you only knew the magnificence of the 3, 6 and 9, then you would have a key to the universe.”",
-      "<b>Friedrich Nietzsche:</b> “Out of damp and gloomy days, out of solitude, out of loveless words, come the sudden lightning bolts of insight.”"
-    ],
-    /* 52. Gen — Keeping Still */ [
-      "<b>Parmenides:</b> “What is, is uncreated and indestructible, whole, single, unshakeable, and complete.”",
-      "<b>Bodhidharma:</b> “When the mind is still like a mountain, the ten thousand things cannot disturb it.”",
-      "<b>Patanjali:</b> “In the stillness of the seer rests one's own true nature.”"
-    ],
-    /* 53. Jian — Development */ [
-      "<b>Plato:</b> “The beginning is the most important part of the work.”",
-      "<b>Aristotle:</b> “Nature does nothing in vain; step by step she brings all things to maturity.”",
-      "<b>Ralph Waldo Emerson:</b> “Adopt the pace of nature: her secret is patience.”"
-    ],
-    /* 54. Gui Mei — The Marrying Maiden */ [
-      "<b>Mirabai:</b> “I have felt the swaying of the elephant’s shoulders; and now you want me to climb on a jackass? Try to be serious.”",
-      "<b>Rabi'a al-Adawiyya:</b> “Let your devotion belong to the Infinite alone, never bartered for status or reward.”",
-      "<b>Simone Weil:</b> “Obedience to necessity is true freedom when chosen with clear eyes.”"
-    ],
-    /* 55. Feng — Abundance */ [
-      "<b>Pythagoras:</b> “There is geometry in the humming of the strings; there is music in the spacing of the spheres.”",
-      "<b>Hafez:</b> “How did the rose ever open its heart and give to this world all its beauty? It felt the encouragement of light against its being.”",
-      "<b>Stuart Wilde:</b> “Abundance is not something we acquire; it is something we tune into.”"
-    ],
-    /* 56. Lu — The Wanderer */ [
-      "<b>Richard Bach:</b> “You are never given a wish without also being given the power to make it true.”",
-      "<b>Henry David Thoreau:</b> “Not all who wander are lost—some are simply measuring the horizon with their own feet.”",
-      "<b>Kabir:</b> “I am neither in temple nor in mosque; I am in the breath inside the breath.”"
-    ],
-        /* 57. Xun — The Gentle */ [
-      "<b>Zhuangzi:</b> “The wind blows where it will; yield to its rhythm and nothing can break you.”",
-      "<b>Thich Nhat Hanh:</b> “Breathe in, and calm your body; breathe out, and smile at the present moment.”",
-      "<b>Kahlil Gibran:</b> “The timeless in you is aware of life’s timelessness.”"
-    ],
-    /* 58. Dui — The Joyous */ [
-      "<b>Michel de Montaigne:</b> “The most certain sign of wisdom is cheerfulness.”",
-      "<b>Epicurus:</b> “Of all the things which wisdom provides to make life entirely happy, much the greatest is the possession of friendship.”",
-      "<b>Alan Watts:</b> “This is the real secret of life—to be completely engaged with what you are doing in the here and now.”"
-    ],
-    /* 59. Huan — Dispersion */ [
-      "<b>Erwin Schrödinger:</b> “The total number of minds in the universe is one; separation is only an optical illusion of consciousness.”",
-      "<b>Adi Shankara:</b> “As waves dissolve back into the ocean, so does the ego dissolve into pure awareness.”",
-      "<b>Ibn Arabi:</b> “He who knows himself knows his Lord—and sees every boundary melt into unity.”"
-    ],
-    /* 60. Jie — Limitation */ [
-      "<b>Ludwig Wittgenstein:</b> “The limits of my language mean the limits of my world.”",
-      "<b>Immanuel Kant:</b> “Freedom is not the absence of law, but the power to give oneself a wise law.”",
-      "<b>Marcus Aurelius:</b> “Everything is bounded by measure; learn to love the frame that gives your work its shape.”"
-    ],
-    /* 61. Zhong Fu — Inner Truth */ [
-      "<b>Farid ud-Din Attar:</b> “The thirty birds looked into the mirror and saw that the Simurgh was none other than themselves.”",
-      "<b>Socrates:</b> “To know thyself is the beginning of wisdom.”",
-      "<b>Carl Jung:</b> “Your vision will become clear only when you can look into your own heart.”"
-    ],
-    /* 62. Xiao Guo — Small Excess */ [
-      "<b>Martin Heidegger:</b> “Language is the house of the truth of Being—tread carefully within it.”",
-      "<b>Confucius:</b> “By three methods we may learn wisdom: first, by reflection, which is noblest; second, by imitation, which is easiest; and third by experience, which is the bitterest.”",
-      "<b>Hermann Hesse:</b> “Wisdom cannot be imparted; it must be lived in the smallest steps.”"
-    ],
-    /* 63. Ji Ji — After Completion */ [
-      "<b>Gottfried Wilhelm Leibniz:</b> “Music is the pleasure the human mind experiences from counting without being aware that it is counting.”",
-      "<b>Niels Bohr:</b> “Every great and deep difficulty bears in itself its own solution.”",
-      "<b>Heraclitus:</b> “Even the barley drink separates if it is not stirred—stay alert even in harmony.”"
-    ],
-    /* 64. Wei Ji — Before Completion */ [
-      "<b>Nagarjuna:</b> “Everything is possible when emptiness is possible; nothing is possible when emptiness is impossible.”",
-      "<b>Terence McKenna:</b> “The world is not made of things; it is made of thresholds waiting to be crossed.”",
-      "<b>Ruđer Bošković:</b> “At the boundary between forces lies the seed of every new transformation.”"
-    ]
-  ];
-
+  const extraQuotes = Array.from({length:64}, () => []);
   let qOffset = Math.floor(Math.random() * 64);
   function nextQuote(){
     qOffset++;
     render();
   }
   
-  const grid="TTTTTTTTTTTTZBBBB,TTTTTTTTTTTTZBBBB,TTTTTTOOOOOTZBBBB,TTTTTTOtttOTZBBBB,TTTTTTOtttOTZBBBB,TTTTTTOtttOTZBBBB,TTTTTTOOOOOTZBBBB,TTTTTTTTTTTTZBBBB,TTTTZZZZZZZZZBBBB,TTTTZBBBBBBBBBBBB,TTTTZBoooooBBBBBB,TTTTZBobbboBBBBBB,TTTTZBobbboBBBBBB,TTTTZBobbboBBBBBB,TTTTZBoooooBBBBBB,TTTTZBBBBBBBBBBBB,TTTTZBBBBBBBBBBBB".split(",");
+  const grid="TTTTTTTTTTTTZBBBB,TTTTTTTTTTTTZBBBB,TTTTTTOOOOOTZBBBB,TTTTTTOtttOTZBBBB,TTTTTTOtttOTZBBBB,TTTTTTOtttOTZBBBB,TTTTTTOOOOOTZBBBB,TTTTTTTTTTTTZBBBB,TTTTZZZZZZZZZBBBB,TTTTZBBBBBBBBBBBB,TTTTZBBBBBBBBBBBB,TTTTZBBBBBBBBBBBB,TTTTZZZZZZZZZBBBB,TTTTTTTTTTTTZBBBB,TTTTTTTTTTTTZBBBB".split(",");
   const triMap={"111":"☰ Qian (Heaven): White","000":"☷ Kun (Earth): Black","100":"☳ Zhen (Thunder): Red","010":"☵ Kan (Water): Green","001":"☶ Gen (Mountain): Blue","110":"☱ Dui (Lake): Yellow","101":"☲ Li (Fire): Magenta","011":"☴ Xun (Wind): Cyan"};
-  const lineMeta=[["Line 1 — Red","#ff5555"],["Line 2 — Green","#55ff55"],["Line 3 — Blue","#5599ff"],["Line 4 — Red","#ff5555"],["Line 5 — Green","#55ff55"],["Line 6 — Blue","#5599ff"]];
+  const lineMeta=[["Line 1 — Red","#ff5555"],["Line 2 — Green","#55ff55"],["Line 3 — Blue","#5599ff"],["Line 4 — Red","#ff5555"],["Line 5 — Green","#55ff55"],["Line 6 — Blue","#5599ff"];
 
   let seed=Date.now()%2147483647;
   const rnd=()=>(seed=(seed*16807)%2147483647);
@@ -707,14 +387,15 @@ body{background:#141414;color:#eee;font-family:system-ui,-apple-system,sans-seri
       const s=srcIdx[i], [lbl,col]=lineMeta[i], on=activeL[i], mv=M[s];
       const srcTag=isNuc?` <span style="color:#fa3">${sup[s]}</span>`:"";
       const row=document.createElement("div"); row.className="line-row";
+      const locked = isNuc;
       row.innerHTML=`
-        <div class="line-main" onclick="L[${s}]^=1;render()">
+        <div class="line-main ${locked?'locked':''}" ${locked?'aria-disabled="true" title="Switch to Primary to edit lines"':'onclick="L['+s+']^=1;render()"'}>
           <div class="line-graphic" style="color:${col}">
             ${on?'<div class="line-solid"></div>':'<div class="line-seg"></div><div class="line-seg"></div>'}
           </div>
           <span>${lbl}${srcTag}</span>
         </div>
-        <div class="move-mark ${mv?'active':''}" onclick="M[${s}]^=1;render()">${mv?(on?'○':'×'):'·'}</div>`;
+        <div class="move-mark ${isNuc?'hidden':(mv?'active':'')}" ${isNuc?'aria-hidden="true"':'onclick="M['+s+']^=1;render()"'}>${isNuc?'':(mv?(on?'○':'×'):'·')}</div>`;
       box.appendChild(row);
       if(i===3){ const d=document.createElement("div"); d.className="divider"; box.appendChild(d); }
     }
