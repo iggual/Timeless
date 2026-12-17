@@ -46,7 +46,8 @@ For a detailed project timeline and milestones, please refer to the [PROJECT_PLA
 
 ### Contributors
 
-- **[Igor Križanovskij]**:
+- **[Igor Križanovskij](https://github.com/iggual/AetherWorld/blob/main/docs/Architect_Of_The_Invisible.md)**
+- 
   - **Idea Generation**: Conceptualizing the project and its goals.
   - **Meta-Programming**: SYSTEM PROMPT designing and implementing.
   - **Design**: Creating the visual and user experience design.
