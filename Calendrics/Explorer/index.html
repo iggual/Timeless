@@ -1,1 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>World Calendar Explorer & I Ching Cycle</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --gold: #fbbf24;
+    }
 
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+      background: var(--card);
+      padding: 1rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 2rem;
+    }
+
+    input[type="date"] {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.6rem 1rem;
+      border-radius: 8px;
+      font-size: 1rem;
+      color-scheme: dark;
+    }
+
+    button {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.6rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all 0.15s ease;
+    }
+
+    button:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    button.primary {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    button.primary:hover {
+      opacity: 0.9;
+      color: #0f172a;
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      margin-bottom: 1rem;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .section-title.gold {
+      color: var(--gold);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+    }
+
+    .card-title {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+    }
+
+    .badge.gold {
+      background: rgba(251, 191, 36, 0.15);
+      color: var(--gold);
+    }
+
+    .main-value {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    .sub-value {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Hexagram Visual Styling */
+    .iching-card {
+      flex-direction: row;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .iching-info {
+      flex: 1;
+    }
+
+    .hexagram-box {
+      display: flex;
+      flex-direction: column-reverse;
+      gap: 6px;
+      padding: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      min-width: 84px;
+    }
+
+    .line-yang {
+      height: 7px;
+      width: 60px;
+      background: var(--gold);
+      border-radius: 2px;
+    }
+
+    .line-yin {
+      height: 7px;
+      width: 60px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .line-yin span {
+      width: 26px;
+      height: 100%;
+      background: var(--gold);
+      border-radius: 2px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>World Calendar & I Ching Explorer</h1>
+      <p class="subtitle">Convert any date across ancient, religious, astronomical, and cosmological calendars</p>
+    </header>
+
+    <div class="controls">
+      <button onclick="shiftDays(-365)">−1 Year</button>
+      <button onclick="shiftDays(-1)">−1 Day</button>
+      <input type="date" id="datePicker" />
+      <button class="primary" onclick="setToday()">Today</button>
+      <button onclick="shiftDays(1)">+1 Day</button>
+      <button onclick="shiftDays(365)">+1 Year</button>
+    </div>
+
+    <h2 class="section-title">World Calendars</h2>
+    <div class="grid">
+      <div class="card">
+        <div>
+          <div class="card-header">
+            <span class="card-title">Gregorian</span>
+            <span class="badge">Solar</span>
+          </div>
+          <div class="main-value" id="gregorianMain"></div>
+        </div>
+        <div class="sub-value" id="gregorianSub"></div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-header">
+            <span class="card-title">Julian</span>
+            <span class="badge">Historical Solar</span>
+          </div>
+          <div class="main-value" id="julianMain"></div>
+        </div>
+        <div class="sub-value" id="julianSub"></div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-header">
+            <span class="card-title">Mayan</span>
+            <span class="badge">Mesoamerican</span>
+          </div>
+          <div class="main-value" id="mayanMain"></div>
+        </div>
+        <div class="sub-value" id="mayanSub"></div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-header">
+            <span class="card-title">Hebrew</span>
+            <span class="badge">Lunisolar</span>
+          </div>
+          <div class="main-value" id="hebrewMain"></div>
+        </div>
+        <div class="sub-value" id="hebrewSub"></div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-header">
+            <span class="card-title">Islamic (Hijri)</span>
+            <span class="badge">Lunar</span>
+          </div>
+          <div class="main-value" id="islamicMain"></div>
+        </div>
+        <div class="sub-value" id="islamicSub"></div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-header">
+            <span class="card-title">Chinese</span>
+            <span class="badge">Lunisolar</span>
+          </div>
+          <div class="main-value" id="chineseMain"></div>
+        </div>
+        <div class="sub-value" id="chineseSub"></div>
+      </div>
+    </div>
+
+    <h2 class="section-title gold">I Ching Cosmological Cycle (Gua Qi)</h2>
+    <div class="grid">
+      <div class="card iching-card">
+        <div class="iching-info">
+          <div class="card-header">
+            <span class="card-title">Four Principal Hexagrams</span>
+            <span class="badge gold">Season</span>
+          </div>
+          <div class="main-value" id="seasonHexMain"></div>
+          <div class="sub-value" id="seasonHexSub"></div>
+        </div>
+        <div class="hexagram-box" id="seasonHexVisual"></div>
+      </div>
+
+      <div class="card iching-card">
+        <div class="iching-info">
+          <div class="card-header">
+            <span class="card-title">12 Sovereign Hexagrams</span>
+            <span class="badge gold">Solar Month</span>
+          </div>
+          <div class="main-value" id="monthHexMain"></div>
+          <div class="sub-value" id="monthHexSub"></div>
+        </div>
+        <div class="hexagram-box" id="monthHexVisual"></div>
+      </div>
+
+      <div class="card iching-card">
+        <div class="iching-info">
+          <div class="card-header">
+            <span class="card-title">60 Meng Xi Cycle</span>
+            <span class="badge gold">6-Day Period</span>
+          </div>
+          <div class="main-value" id="dayHexMain"></div>
+          <div class="sub-value" id="dayHexSub"></div>
+        </div>
+        <div class="hexagram-box" id="dayHexVisual"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+// Hexagram Database (Bottom-to-Top binary lines: 1 = Yang, 0 = Yin)
+const HEXAGRAMS = {
+  1:  { name: "Qian (The Creative)", lines:, desc: "Pure Yang; peak creative energy." },
+  2:  { name: "Kun (The Receptive)", lines:, desc: "Pure Yin; deep stillness and receptivity." },
+  3:  { name: "Zhun (Difficulty at the Beginning)", lines:, desc: "Initial sprouting through resistance." },
+  4:  { name: "Meng (Youthful Folly)", lines:, desc: "Inexperience seeking guidance." },
+  5:  { name: "Xu (Waiting)", lines:, desc: "Patient nourishment before action." },
+  6:  { name: "Song (Conflict)", lines:, desc: "Tension requiring cautious mediation." },
+  7:  { name: "Shi (The Army)", lines:, desc: "Disciplined collective organization." },
+  8:  { name: "Bi (Holding Together)", lines:, desc: "Union and mutual support." },
+  9:  { name: "Xiao Chu (Small Taming)", lines:, desc: "Gentle restraint and accumulation." },
+  10: { name: "Lu (Treading)", lines:, desc: "Careful conduct amidst power." },
+  11: { name: "Tai (Peace)", lines:, desc: "Heaven and Earth in harmonious balance." },
+  12: { name: "Pi (Standstill)", lines:, desc: "Stagnation as energies diverge." },
+  13: { name: "Tong Ren (Fellowship)", lines:, desc: "Community built on shared purpose." },
+  14: { name: "Da You (Great Possession)", lines:, desc: "Abundance illuminated by clarity." },
+  15: { name: "Qian (Modesty)", lines:, desc: "Humility leveling extremes." },
+  16: { name: "Yu (Enthusiasm)", lines:, desc: "Inspiring momentum and resonance." },
+  17: { name: "Sui (Following)", lines:, desc: "Adapting naturally to the times." },
+  18: { name: "Gu (Work on the Decayed)", lines:, desc: "Repairing inherited stagnation." },
+  19: { name: "Lin (Approach)", lines:, desc: "Growing light advancing steadily." },
+  20: { name: "Guan (Contemplation)", lines:, desc: "Reflective observation as Yin rises." },
+  21: { name: "Shi He (Biting Through)", lines:, desc: "Decisive resolution of obstacles." },
+  22: { name: "Bi (Grace)", lines:, desc: "Refinement of outer form." },
+  23: { name: "Bo (Splitting Apart)", lines:, desc: "Last Yang line yielding to Yin." },
+  24: { name: "Fu (Return)", lines:, desc: "Winter Solstice: first Yang line reborn." },
+  25: { name: "Wu Wang (Innocence)", lines:, desc: "Spontaneous, uncontrived action." },
+  26: { name: "Da Chu (Great Taming)", lines:, desc: "Holding great strength in reserve." },
+  27: { name: "Yi (Nourishment)", lines:, desc: "Sustaining body and mind." },
+  28: { name: "Da Guo (Great Exceeding)", lines:, desc: "Extraordinary pressure requiring transition." },
+  29: { name: "Kan (The Abysmal)", lines:, desc: "Winter Cardinal: deep water and endurance." },
+  30: { name: "Li (The Clinging)", lines:, desc: "Summer Cardinal: fire, radiance, and clarity." },
+  31: { name: "Xian (Influence)", lines:, desc: "Mutual attraction and receptivity." },
+  32: { name: "Heng (Duration)", lines:, desc: "Enduring constancy amidst change." },
+  33: { name: "Dun (Retreat)", lines:, desc: "Strategic withdrawal as Yin advances." },
+  34: { name: "Da Zhuang (Great Power)", lines:, desc: "Vigorous Yang expansion." },
+  35: { name: "Jin (Progress)", lines:, desc: "Sunlight rising over the earth." },
+  36: { name: "Ming Yi (Darkening of the Light)", lines:, desc: "Guarding inner clarity in dark times." },
+  37: { name: "Jia Ren (The Family)", lines:, desc: "Order within the household." },
+  38: { name: "Kui (Opposition)", lines:, desc: "Finding harmony in difference." },
+  39: { name: "Jian (Obstruction)", lines:, desc: "Turning inward when paths are blocked." },
+  40: { name: "Xie (Deliverance)", lines:, desc: "Release of tension like spring rain." },
+  41: { name: "Sun (Decrease)", lines:, desc: "Simplifying below to enrich above." },
+  42: { name: "Yi (Increase)", lines:, desc: "Generous expansion and growth." },
+  43: { name: "Guai (Breakthrough)", lines:, desc: "Resolute Yang clearing final Yin." },
+  44: { name: "Gou (Coming to Meet)", lines:, desc: "Summer Solstice: first Yin line enters." },
+  45: { name: "Cui (Gathering Together)", lines:, desc: "Collective focus and unity." },
+  46: { name: "Sheng (Pushing Upward)", lines:, desc: "Steady organic ascent." },
+  47: { name: "Kun (Oppression)", lines:, desc: "Inner resilience when depleted." },
+  48: { name: "Jing (The Well)", lines:, desc: "Inexhaustible shared source." },
+  49: { name: "Ge (Revolution)", lines:, desc: "Seasonal shedding and renewal." },
+  50: { name: "Ding (The Cauldron)", lines:, desc: "Alchemical transformation and nourishment." },
+  51: { name: "Zhen (The Arousing)", lines:, desc: "Spring Cardinal: thunder and awakening." },
+  52: { name: "Gen (Keeping Still)", lines:, desc: "Mountain stillness and meditation." },
+  53: { name: "Jian (Development)", lines:, desc: "Gradual, orderly progress." },
+  54: { name: "Gui Mei (The Marrying Maiden)", lines:, desc: "Navigating subordinate roles." },
+  55: { name: "Feng (Abundance)", lines:, desc: "Zenith of fullness and light." },
+  56: { name: "Lu (The Wanderer)", lines:, desc: "Adaptability while traveling." },
+  57: { name: "Xun (The Gentle)", lines:, desc: "Penetrating wind of subtle influence." },
+  58: { name: "Dui (The Joyous)", lines:, desc: "Autumn Cardinal: lake, harvest, and joy." },
+  59: { name: "Huan (Dispersion)", lines:, desc: "Dissolving rigidity like wind over water." },
+  60: { name: "Jie (Limitation)", lines:, desc: "Healthy boundaries and measure." },
+  61: { name: "Zhong Fu (Inner Truth)", lines:, desc: "Sincerity resonating across distance." },
+  62: { name: "Xiao Guo (Small Exceeding)", lines:, desc: "Attention to small, careful steps." },
+  63: { name: "Ji Ji (After Completion)", lines:, desc: "Order achieved; vigilance required." },
+  64: { name: "Wei Ji (Before Completion)", lines:, desc: "Transition on the threshold of renewal." }
+};
+
+// 12 Sovereign Hexagrams (starting from Winter Solstice ~ Dec 21)
+const SOVEREIGN_12 =;
+
+// Traditional Meng Xi 60-Hexagram sequence (excluding 29, 30, 51, 58)
+const MENG_XI_60 = [
+  61, 24, 3, 15, 38,
+  46, 19, 62, 4, 42,
+  53, 11, 5, 17, 35,
+  40, 34, 16, 6, 18,
+  49, 43, 56, 7, 8,
+  9, 1, 14, 37, 48,
+  31, 44, 50, 55, 59,
+  10, 33, 32, 60, 13,
+  41, 12, 57, 45, 26,
+  22, 20, 54, 25, 36,
+  47, 23, 52, 63, 21,
+  28, 2, 64, 39, 27
+];
+
+function renderHexagram(containerId, hexNum) {
+  const container = document.getElementById(containerId);
+  const hex = HEXAGRAMS[hexNum];
+  container.innerHTML = "";
+  hex.lines.forEach(bit => {
+    const line = document.createElement("div");
+    if (bit === 1) {
+      line.className = "line-yang";
+    } else {
+      line.className = "line-yin";
+      line.innerHTML = "<span></span><span></span>";
+    }
+    container.appendChild(line);
+  });
+}
+
+function updateUI() {
+  const yyyy = currentDate.getUTCFullYear();
+  const mm = String(currentDate.getUTCMonth() + 1).padStart(2, "0");
+  const dd = String(currentDate.getUTCDate()).padStart(2, "0");
+  document.getElementById("datePicker").value = `${yyyy}-${mm}-${dd}`;
+
+  const jdn = getJulianDayNumber(currentDate);
+
+  // 1. Gregorian
+  document.getElementById("gregorianMain").textContent = currentDate.toLocaleDateString("en-US", {
+    timeZone: "UTC", weekday: "short", year: "numeric", month: "long", day: "numeric"
+  });
+  document.getElementById("gregorianSub").textContent = `Julian Day Number: ${jdn.toLocaleString()}`;
+
+  // 2. Julian
+  document.getElementById("julianMain").textContent = getJulianCalendar(jdn);
+  const diffDays = Math.floor(yyyy / 100) - Math.floor(yyyy / 400) - 2;
+  document.getElementById("julianSub").textContent = `Calendar offset: ${diffDays} days behind Gregorian`;
+
+  // 3. Mayan
+  const mayan = getMayanCalendar(jdn);
+  document.getElementById("mayanMain").textContent = mayan.longCount;
+  document.getElementById("mayanSub").textContent = mayan.round;
+
+  // 4. Hebrew
+  document.getElementById("hebrewMain").textContent = new Intl.DateTimeFormat("en-u-ca-hebrew", {
+    timeZone: "UTC", day: "numeric", month: "long", year: "numeric"
+  }).format(currentDate);
+  document.getElementById("hebrewSub").textContent = "Anno Mundi (AM) Lunisolar Reckoning";
+
+  // 5. Islamic
+  document.getElementById("islamicMain").textContent = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura", {
+    timeZone: "UTC", day: "numeric", month: "long", year: "numeric"
+  }).format(currentDate);
+  document.getElementById("islamicSub").textContent = "Tabular / Umm al-Qura Hijri";
+
+  // 6. Chinese
+  const chineseFull = new Intl.DateTimeFormat("en-u-ca-chinese", {
+    timeZone: "UTC", dateStyle: "full"
+  }).format(currentDate);
+  document.getElementById("chineseMain").textContent = chineseFull;
+  document.getElementById("chineseSub").textContent = "Traditional Lunisolar Sexagenary Cycle";
+
+  // 7. I Ching Calculations (Anchored to Dec 21 Winter Solstice)
+  let solstice = new Date(Date.UTC(yyyy, 11, 21));
+  if (currentDate < solstice) {
+    solstice = new Date(Date.UTC(yyyy - 1, 11, 21));
+  }
+  const daysSinceSolstice = Math.floor((currentDate - solstice) / (1000 * 60 * 60 * 24));
+  const solarYearProgress = (daysSinceSolstice % 365.2422) / 365.2422;
+
+  // Seasonal Cardinal Hexagram
+  let seasonHex = 29; // Winter (Kan)
+  let seasonLabel = "Winter Solstice — Equinox";
+  if (solarYearProgress >= 0.25 && solarYearProgress < 0.5) {
+    seasonHex = 51; // Spring (Zhen)
+    seasonLabel = "Spring Equinox — Summer Solstice";
+  } else if (solarYearProgress >= 0.5 && solarYearProgress < 0.75) {
+    seasonHex = 30; // Summer (Li)
+    seasonLabel = "Summer Solstice — Autumn Equinox";
+  } else if (solarYearProgress >= 0.75) {
+    seasonHex = 58; // Autumn (Dui)
+    seasonLabel = "Autumn Equinox — Winter Solstice";
+  }
+
+  document.getElementById("seasonHexMain").textContent = `#${seasonHex} ${HEXAGRAMS[seasonHex].name}`;
+  document.getElementById("seasonHexSub").textContent = `${seasonLabel} • ${HEXAGRAMS[seasonHex].desc}`;
+  renderHexagram("seasonHexVisual", seasonHex);
+
+  // Monthly Sovereign Hexagram
+  const monthIdx = Math.min(11, Math.floor(solarYearProgress * 12));
+  const monthHex = SOVEREIGN_12[monthIdx];
+  document.getElementById("monthHexMain").textContent = `#${monthHex} ${HEXAGRAMS[monthHex].name}`;
+  document.getElementById("monthHexSub").textContent = `Solar Month ${monthIdx + 1} of 12 • ${HEXAGRAMS[monthHex].desc}`;
+  renderHexagram("monthHexVisual", monthHex);
+
+  // Daily Meng Xi 60-Hexagram Cycle (~6.087 days per hexagram)
+  const dayIdx = Math.min(59, Math.floor(solarYearProgress * 60));
+  const dayHex = MENG_XI_60[dayIdx];
+  const activeLine = Math.min(6, Math.floor((solarYearProgress * 360) % 6) + 1);
+  document.getElementById("dayHexMain").textContent = `#${dayHex} ${HEXAGRAMS[dayHex].name}`;
+  document.getElementById("dayHexSub").textContent = `Period ${dayIdx + 1}/60 (Line ${activeLine} active) • ${HEXAGRAMS[dayHex].desc}`;
+  renderHexagram("dayHexVisual", dayHex);
+}
+
+function shiftDays(delta) {
+  currentDate.setUTCDate(currentDate.getUTCDate() + delta);
+  updateUI();
+}
+
+function setToday() {
+  const now = new Date();
+  currentDate = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
+  updateUI();
+}
+
+document.getElementById("datePicker").addEventListener("change", (e) => {
+  if (!e.target.value) return;
+  const [y, m, d] = e.target.value.split("-").map(Number);
+  currentDate = new Date(Date.UTC(y, m - 1, d));
+  updateUI();
+});
+
+setToday();
+</script>
+</body>
+</html>
