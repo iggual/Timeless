@@ -338,85 +338,137 @@
 
   <script>
   
- const HEX_DATA = {
-  1: "111111|Qian (Creative)|Pure Yang energy.",
-  24: "100000|Fu (Return)|First Yang reborn at Winter Solstice.",
-  29: "010010|Kan (Abysmal)|Winter cardinal hexagram.",
-  30: "101101|Li (Clinging)|Summer cardinal hexagram.",
-  51: "100100|Zhen (Arousing)|Spring cardinal hexagram.",
-  58: "110110|Dui (Joyous)|Autumn cardinal hexagram."
+  window.onerror = function(msg, url, line) {
+  document.body.insertAdjacentHTML("afterbegin", `<div style="background:#ef4444;color:#fff;padding:12px;font-family:monospace;">Error on line ${line}: ${msg}</div>`);
 };
+
   
+  let currentDate = new Date();
+
+const SOVEREIGN_12 = "24,19,11,34,43,1,44,33,12,20,23,2".split(",").map(Number);
+
+const TZOLKIN_NAMES = "Imix,Ik',Ak'b'al,K'an,Chikchan,Kimi,Manik',Lamat,Muluk,Ok,Chuwen,Eb',B'en,Ix,Men,K'ib',Kab'an,Etz'nab',Kawak,Ajaw".split(",");
+const HAAB_MONTHS = "Pop,Wo',Sip,Sotz',Sek,Xul,Yaxk'in,Mol,Ch'en,Yax,Sak',Keh,Mak,K'ank'in,Muwan',Pax,K'ayab',Kumk'u,Wayeb'".split(",");
+
+function getJulianDayNumber(date) {
+  const y = date.getUTCFullYear();
+  const m = date.getUTCMonth() + 1;
+  const d = date.getUTCDate();
+  const a = Math.floor((14 - m) / 12);
+  const y2 = y + 4800 - a;
+  const m2 = m + 12 * a - 3;
+  return d + Math.floor((153 * m2 + 2) / 5) + 365 * y2 + Math.floor(y2 / 4) - Math.floor(y2 / 100) + Math.floor(y2 / 400) - 32045;
+}
+
+function getJulianCalendar(jdn) {
+  const c = jdn + 32082;
+  const d = Math.floor((4 * c + 3) / 1461);
+  const e = c - Math.floor((1461 * d) / 4);
+  const m = Math.floor((5 * e + 2) / 153);
+  const day = e - Math.floor((153 * m + 2) / 5) + 1;
+  const month = m + 3 - 12 * Math.floor(m / 10);
+  const year = d - 4800 + Math.floor(m / 10);
+  const months = "January,February,March,April,May,June,July,August,September,October,November,December".split(",");
+  return `${months[month - 1]} ${day}, ${year}`;
+}
+
+function getMayanCalendar(jdn) {
+  const days = jdn - 584283;
+  const baktun = Math.floor(days / 144000);
+  let rem = ((days % 144000) + 144000) % 144000;
+  const katun = Math.floor(rem / 7200);
+  rem %= 7200;
+  const tun = Math.floor(rem / 360);
+  rem %= 360;
+  const uinal = Math.floor(rem / 20);
+  const kin = rem % 20;
+  const tNum = (((days + 3) % 13) + 13) % 13 + 1;
+  const tName = TZOLKIN_NAMES[(((days + 19) % 20) + 20) % 20];
+  const hDayYear = (((days + 348) % 365) + 365) % 365;
+  const hMonth = HAAB_MONTHS[Math.floor(hDayYear / 20)];
+  const hDay = hDayYear % 20;
+  return {
+    longCount: `${baktun}.${katun}.${tun}.${uinal}.${kin}`,
+    round: `Tzolk'in: ${tNum} ${tName} • Haab': ${hDay} ${hMonth}`
+  };
+}
+
+  const KING_WEN_TO_BIN = "63,0,17,34,23,58,2,16,55,59,7,56,61,47,4,8,25,38,3,48,41,37,32,1,57,39,33,30,18,45,28,14,60,15,40,5,53,43,20,10,35,49,31,62,24,6,26,22,29,46,9,36,52,11,13,44,54,27,50,19,51,12,21,42".split(",").map(Number);
+
+function getHexLines(num) {
+  const val = KING_WEN_TO_BIN[num - 1];
+  return [0, 1, 2, 3, 4, 5].map(bit => (val >> bit) & 1);
+}
+
 // Hexagram Database (Bottom-to-Top binary lines: 1 = Yang, 0 = Yin)
 const HEXAGRAMS = {
-  1:  { name: "Qian (The Creative)", lines:, desc: "Pure Yang; peak creative energy." },
-  2:  { name: "Kun (The Receptive)", lines:, desc: "Pure Yin; deep stillness and receptivity." },
-  3:  { name: "Zhun (Difficulty at the Beginning)", lines:, desc: "Initial sprouting through resistance." },
-  4:  { name: "Meng (Youthful Folly)", lines:, desc: "Inexperience seeking guidance." },
-  5:  { name: "Xu (Waiting)", lines:, desc: "Patient nourishment before action." },
-  6:  { name: "Song (Conflict)", lines:, desc: "Tension requiring cautious mediation." },
-  7:  { name: "Shi (The Army)", lines:, desc: "Disciplined collective organization." },
-  8:  { name: "Bi (Holding Together)", lines:, desc: "Union and mutual support." },
-  9:  { name: "Xiao Chu (Small Taming)", lines:, desc: "Gentle restraint and accumulation." },
-  10: { name: "Lu (Treading)", lines:, desc: "Careful conduct amidst power." },
-  11: { name: "Tai (Peace)", lines:, desc: "Heaven and Earth in harmonious balance." },
-  12: { name: "Pi (Standstill)", lines:, desc: "Stagnation as energies diverge." },
-  13: { name: "Tong Ren (Fellowship)", lines:, desc: "Community built on shared purpose." },
-  14: { name: "Da You (Great Possession)", lines:, desc: "Abundance illuminated by clarity." },
-  15: { name: "Qian (Modesty)", lines:, desc: "Humility leveling extremes." },
-  16: { name: "Yu (Enthusiasm)", lines:, desc: "Inspiring momentum and resonance." },
-  17: { name: "Sui (Following)", lines:, desc: "Adapting naturally to the times." },
-  18: { name: "Gu (Work on the Decayed)", lines:, desc: "Repairing inherited stagnation." },
-  19: { name: "Lin (Approach)", lines:, desc: "Growing light advancing steadily." },
-  20: { name: "Guan (Contemplation)", lines:, desc: "Reflective observation as Yin rises." },
-  21: { name: "Shi He (Biting Through)", lines:, desc: "Decisive resolution of obstacles." },
-  22: { name: "Bi (Grace)", lines:, desc: "Refinement of outer form." },
-  23: { name: "Bo (Splitting Apart)", lines:, desc: "Last Yang line yielding to Yin." },
-  24: { name: "Fu (Return)", lines:, desc: "Winter Solstice: first Yang line reborn." },
-  25: { name: "Wu Wang (Innocence)", lines:, desc: "Spontaneous, uncontrived action." },
-  26: { name: "Da Chu (Great Taming)", lines:, desc: "Holding great strength in reserve." },
-  27: { name: "Yi (Nourishment)", lines:, desc: "Sustaining body and mind." },
-  28: { name: "Da Guo (Great Exceeding)", lines:, desc: "Extraordinary pressure requiring transition." },
-  29: { name: "Kan (The Abysmal)", lines:, desc: "Winter Cardinal: deep water and endurance." },
-  30: { name: "Li (The Clinging)", lines:, desc: "Summer Cardinal: fire, radiance, and clarity." },
-  31: { name: "Xian (Influence)", lines:, desc: "Mutual attraction and receptivity." },
-  32: { name: "Heng (Duration)", lines:, desc: "Enduring constancy amidst change." },
-  33: { name: "Dun (Retreat)", lines:, desc: "Strategic withdrawal as Yin advances." },
-  34: { name: "Da Zhuang (Great Power)", lines:, desc: "Vigorous Yang expansion." },
-  35: { name: "Jin (Progress)", lines:, desc: "Sunlight rising over the earth." },
-  36: { name: "Ming Yi (Darkening of the Light)", lines:, desc: "Guarding inner clarity in dark times." },
-  37: { name: "Jia Ren (The Family)", lines:, desc: "Order within the household." },
-  38: { name: "Kui (Opposition)", lines:, desc: "Finding harmony in difference." },
-  39: { name: "Jian (Obstruction)", lines:, desc: "Turning inward when paths are blocked." },
-  40: { name: "Xie (Deliverance)", lines:, desc: "Release of tension like spring rain." },
-  41: { name: "Sun (Decrease)", lines:, desc: "Simplifying below to enrich above." },
-  42: { name: "Yi (Increase)", lines:, desc: "Generous expansion and growth." },
-  43: { name: "Guai (Breakthrough)", lines:, desc: "Resolute Yang clearing final Yin." },
-  44: { name: "Gou (Coming to Meet)", lines:, desc: "Summer Solstice: first Yin line enters." },
-  45: { name: "Cui (Gathering Together)", lines:, desc: "Collective focus and unity." },
-  46: { name: "Sheng (Pushing Upward)", lines:, desc: "Steady organic ascent." },
-  47: { name: "Kun (Oppression)", lines:, desc: "Inner resilience when depleted." },
-  48: { name: "Jing (The Well)", lines:, desc: "Inexhaustible shared source." },
-  49: { name: "Ge (Revolution)", lines:, desc: "Seasonal shedding and renewal." },
-  50: { name: "Ding (The Cauldron)", lines:, desc: "Alchemical transformation and nourishment." },
-  51: { name: "Zhen (The Arousing)", lines:, desc: "Spring Cardinal: thunder and awakening." },
-  52: { name: "Gen (Keeping Still)", lines:, desc: "Mountain stillness and meditation." },
-  53: { name: "Jian (Development)", lines:, desc: "Gradual, orderly progress." },
-  54: { name: "Gui Mei (The Marrying Maiden)", lines:, desc: "Navigating subordinate roles." },
-  55: { name: "Feng (Abundance)", lines:, desc: "Zenith of fullness and light." },
-  56: { name: "Lu (The Wanderer)", lines:, desc: "Adaptability while traveling." },
-  57: { name: "Xun (The Gentle)", lines:, desc: "Penetrating wind of subtle influence." },
-  58: { name: "Dui (The Joyous)", lines:, desc: "Autumn Cardinal: lake, harvest, and joy." },
-  59: { name: "Huan (Dispersion)", lines:, desc: "Dissolving rigidity like wind over water." },
-  60: { name: "Jie (Limitation)", lines:, desc: "Healthy boundaries and measure." },
-  61: { name: "Zhong Fu (Inner Truth)", lines:, desc: "Sincerity resonating across distance." },
-  62: { name: "Xiao Guo (Small Exceeding)", lines:, desc: "Attention to small, careful steps." },
-  63: { name: "Ji Ji (After Completion)", lines:, desc: "Order achieved; vigilance required." },
-  64: { name: "Wei Ji (Before Completion)", lines:, desc: "Transition on the threshold of renewal." }
+  1:  { name: "Qian (The Creative)",   desc: "Pure Yang; peak creative energy." },
+  2:  { name: "Kun (The Receptive)",   desc: "Pure Yin; deep stillness and receptivity." },
+  3:  { name: "Zhun (Difficulty at the Beginning)",   desc: "Initial sprouting through resistance." },
+  4:  { name: "Meng (Youthful Folly)",   desc: "Inexperience seeking guidance." },
+  5:  { name: "Xu (Waiting)",   desc: "Patient nourishment before action." },
+  6:  { name: "Song (Conflict)",   desc: "Tension requiring cautious mediation." },
+  7:  { name: "Shi (The Army)",   desc: "Disciplined collective organization." },
+  8:  { name: "Bi (Holding Together)",   desc: "Union and mutual support." },
+  9:  { name: "Xiao Chu (Small Taming)",   desc: "Gentle restraint and accumulation." },
+  10: { name: "Lu (Treading)",   desc: "Careful conduct amidst power." },
+  11: { name: "Tai (Peace)",   desc: "Heaven and Earth in harmonious balance." },
+  12: { name: "Pi (Standstill)",   desc: "Stagnation as energies diverge." },
+  13: { name: "Tong Ren (Fellowship)",   desc: "Community built on shared purpose." },
+  14: { name: "Da You (Great Possession)",   desc: "Abundance illuminated by clarity." },
+  15: { name: "Qian (Modesty)",   desc: "Humility leveling extremes." },
+  16: { name: "Yu (Enthusiasm)",   desc: "Inspiring momentum and resonance." },
+  17: { name: "Sui (Following)",   desc: "Adapting naturally to the times." },
+  18: { name: "Gu (Work on the Decayed)",   desc: "Repairing inherited stagnation." },
+  19: { name: "Lin (Approach)",   desc: "Growing light advancing steadily." },
+  20: { name: "Guan (Contemplation)",   desc: "Reflective observation as Yin rises." },
+  21: { name: "Shi He (Biting Through)",   desc: "Decisive resolution of obstacles." },
+  22: { name: "Bi (Grace)",   desc: "Refinement of outer form." },
+  23: { name: "Bo (Splitting Apart)",   desc: "Last Yang line yielding to Yin." },
+  24: { name: "Fu (Return)",   desc: "Winter Solstice: first Yang line reborn." },
+  25: { name: "Wu Wang (Innocence)",   desc: "Spontaneous, uncontrived action." },
+  26: { name: "Da Chu (Great Taming)",   desc: "Holding great strength in reserve." },
+  27: { name: "Yi (Nourishment)",   desc: "Sustaining body and mind." },
+  28: { name: "Da Guo (Great Exceeding)",   desc: "Extraordinary pressure requiring transition." },
+  29: { name: "Kan (The Abysmal)",   desc: "Winter Cardinal: deep water and endurance." },
+  30: { name: "Li (The Clinging)",   desc: "Summer Cardinal: fire, radiance, and clarity." },
+  31: { name: "Xian (Influence)",   desc: "Mutual attraction and receptivity." },
+  32: { name: "Heng (Duration)",   desc: "Enduring constancy amidst change." },
+  33: { name: "Dun (Retreat)",   desc: "Strategic withdrawal as Yin advances." },
+  34: { name: "Da Zhuang (Great Power)",   desc: "Vigorous Yang expansion." },
+  35: { name: "Jin (Progress)",   desc: "Sunlight rising over the earth." },
+  36: { name: "Ming Yi (Darkening of the Light)",   desc: "Guarding inner clarity in dark times." },
+  37: { name: "Jia Ren (The Family)",   desc: "Order within the household." },
+  38: { name: "Kui (Opposition)",   desc: "Finding harmony in difference." },
+  39: { name: "Jian (Obstruction)",   desc: "Turning inward when paths are blocked." },
+  40: { name: "Xie (Deliverance)",   desc: "Release of tension like spring rain." },
+  41: { name: "Sun (Decrease)",   desc: "Simplifying below to enrich above." },
+  42: { name: "Yi (Increase)",   desc: "Generous expansion and growth." },
+  43: { name: "Guai (Breakthrough)",   desc: "Resolute Yang clearing final Yin." },
+  44: { name: "Gou (Coming to Meet)",   desc: "Summer Solstice: first Yin line enters." },
+  45: { name: "Cui (Gathering Together)",   desc: "Collective focus and unity." },
+  46: { name: "Sheng (Pushing Upward)",   desc: "Steady organic ascent." },
+  47: { name: "Kun (Oppression)",   desc: "Inner resilience when depleted." },
+  48: { name: "Jing (The Well)",   desc: "Inexhaustible shared source." },
+  49: { name: "Ge (Revolution)",   desc: "Seasonal shedding and renewal." },
+  50: { name: "Ding (The Cauldron)",   desc: "Alchemical transformation and nourishment." },
+  51: { name: "Zhen (The Arousing)",   desc: "Spring Cardinal: thunder and awakening." },
+  52: { name: "Gen (Keeping Still)",   desc: "Mountain stillness and meditation." },
+  53: { name: "Jian (Development)",   desc: "Gradual, orderly progress." },
+  54: { name: "Gui Mei (The Marrying Maiden)",   desc: "Navigating subordinate roles." },
+  55: { name: "Feng (Abundance)",   desc: "Zenith of fullness and light." },
+  56: { name: "Lu (The Wanderer)",   desc: "Adaptability while traveling." },
+  57: { name: "Xun (The Gentle)",   desc: "Penetrating wind of subtle influence." },
+  58: { name: "Dui (The Joyous)",   desc: "Autumn Cardinal: lake, harvest, and joy." },
+  59: { name: "Huan (Dispersion)",   desc: "Dissolving rigidity like wind over water." },
+  60: { name: "Jie (Limitation)",   desc: "Healthy boundaries and measure." },
+  61: { name: "Zhong Fu (Inner Truth)",   desc: "Sincerity resonating across distance." },
+  62: { name: "Xiao Guo (Small Exceeding)",   desc: "Attention to small, careful steps." },
+  63: { name: "Ji Ji (After Completion)",   desc: "Order achieved; vigilance required." },
+  64: { name: "Wei Ji (Before Completion)",   desc: "Transition on the threshold of renewal." }
 };
 
 // 12 Sovereign Hexagrams (starting from Winter Solstice ~ Dec 21)
-const SOVEREIGN_12 =;
 
 // Traditional Meng Xi 60-Hexagram sequence (excluding 29, 30, 51, 58)
 const MENG_XI_60 = [
