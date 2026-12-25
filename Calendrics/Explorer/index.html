@@ -488,9 +488,8 @@ const MENG_XI_60 = [
 
 function renderHexagram(containerId, hexNum) {
   const container = document.getElementById(containerId);
-  const hex = HEXAGRAMS[hexNum];
   container.innerHTML = "";
-  hex.lines.forEach(bit => {
+  getHexLines(hexNum).forEach(bit => {
     const line = document.createElement("div");
     if (bit === 1) {
       line.className = "line-yang";
