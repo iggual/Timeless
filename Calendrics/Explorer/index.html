@@ -59,7 +59,7 @@
       margin-bottom: 2rem;
     }
 
-    input[type="date"] {
+    input[type="date"], input[type="time"] {
       background: var(--bg);
       color: var(--text);
       border: 1px solid var(--border);
@@ -233,7 +233,9 @@
   <input type="time" id="anchorTimePicker" value="19:35" />
   <button onclick="resetAnchor()">Reset (1968-08-08 19:35)</button>
 </div>
-
+</div>
+</div>
+</div>
 
     <h2 class="section-title">World Calendars</h2>
     <div class="grid">
@@ -394,6 +396,12 @@
   window.onerror = function(msg, url, line) {
   document.body.insertAdjacentHTML("afterbegin", `<div style="background:#ef4444;color:#fff;padding:12px;font-family:monospace;">Error on line ${line}: ${msg}</div>`);
 };
+
+function resetAnchor() {
+  document.getElementById("anchorDatePicker").value = "1968-08-08";
+  document.getElementById("anchorTimePicker").value = "19:35";
+  updateUI();
+}
 
 function calcOlympiad(jdn) {
   // Derive Julian year from JDN so it aligns strictly with the Julian calendar
@@ -730,6 +738,11 @@ document.getElementById("datePicker").addEventListener("change", (e) => {
   currentDate = new Date(Date.UTC(y, m - 1, d));
   updateUI();
 });
+
+["timePicker", "anchorDatePicker", "anchorTimePicker"].forEach(id => {
+  document.getElementById(id).addEventListener("change", updateUI);
+});
+
 
 setToday();
 </script>
