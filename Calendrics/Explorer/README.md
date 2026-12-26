@@ -1,21 +1,35 @@
-
 # World Calendar & I Ching Explorer
 
-A lightweight, single-file interactive web application for converting and exploring dates across historical, religious, astronomical, and cosmological timekeeping systems—including a traditional **I Ching (*Gua Qi*) Cosmological Cycle** engine.
+A lightweight, single-file interactive web application for converting and exploring dates across historical, religious, astronomical, and cosmological timekeeping systems—including a **384-Pole Tesla Cycle** engine and a traditional **I Ching (*Gua Qi*) Cosmological Cycle** tracker.
 
 ---
 
 ## ✨ Features
 
+### ⏱️ Live Clock, Timers & Anchor Epoch
+* **Live Local Time:** Real-time `HH:MM:SS` readout with automatic timezone detection.
+* **Stopwatch & Countdown Timer:** Built-in precision timer featuring a synthesized **432 Hz harmonic triad chime** (`432 → 540 → 648 → 864 Hz`) via the Web Audio API upon countdown completion.
+* **Anchor Epoch Comparison:** Compare any selected date and time against a customizable reference timestamp (defaulted to `1968-08-08 19:35`) to measure exact elapsed **days, hours, and minutes**, completed **260-day Tzolk'in cycles**, **384-day Tesla cycles**, and **solar years**.
+
 ### 🌍 World & Astronomical Calendars
 * **Gregorian Calendar:** Standard civil solar calendar accompanied by the continuous **Julian Day Number (JDN)** astronomical day count.
 * **Julian Calendar:** Historical solar reckoning showing the exact day offset relative to the Gregorian calendar.
-* **Mayan Calendar:** Full Mesoamerican Long Count (*B'ak'tun.K'atun.Tun.Winal.K'in*) alongside the 260-day *Tzolk'in* sacred round and 365-day *Haab'* civil calendar (anchored to the GMT `584283` correlation).
+* **Olympiad Calendar:** Julian-aligned 4-year cycle tracking anchored to `2020 = Year 0` (`Olympiad 0.0`).
+* **Astronomical Lunar Phase:** Real-time calculation of the 8 lunar phases, illumination percentage, and lunar age in days across the synodic cycle (`29.5306` days).
+* **Mayan Long Count & Haab':** Mesoamerican Long Count (*B'ak'tun.K'atun.Tun.Winal.K'in*) paired with the 365-day *Haab'* civil calendar (GMT `584283` correlation).
+* **Mayan Tzolk'in (260-Day Sacred):** Dedicated sacred calendar card displaying the active Tone (`1–13`), Day Sign (`1–20`) and archetype, current **13-day Trecena** wave, completed cycles since the Anchor Epoch, and the exact Gregorian date of the next Tzolk'in New Year (`1 Imix`).
 * **Hebrew Calendar:** Traditional *Anno Mundi* (AM) lunisolar calendar.
 * **Islamic (Hijri) Calendar:** Lunar reckoning via the Umm al-Qura tabular system.
 * **Chinese Calendar:** Traditional lunisolar date aligned with the sexagenary stem-branch cycle.
-* **Astronomical Lunar Phase:** Real-time calculation of the 8 lunar phases, illumination percentage, and lunar age in days from the synodic cycle (`29.5306` days).
-* **Olympiad Calendar:** Julian-aligned 4-year cycle tracking anchored to `2020 = Year 0` (`Olympiad 0.0`).
+
+---
+
+## ⚡ Tesla Cycles (384-Pole Alternator & 13-Moon System)
+
+Inspired by Nikola Tesla's **384-pole high-frequency alternator** (`3 × 128` / `6 × 64`) and anchored to his birth in Smiljan (**July 10, 1856 Gregorian / June 28, 1856 Julian**, `JDN 2399141`), this system bridges electromagnetic, lunar, and genetic symmetries:
+* **13-Moon Lunar Alignment (`384 ÷ 13 = 29.5385` days):** Each 384-day cycle is divided into 13 alternating 30-day and 29-day months (*Impulse, Oscillation, Triad, Resonance, Flux, Vortex, Aether, Octave, Culmination, Induction, Transmission, Coherence, Return*), matching the `29.5306`-day synodic lunar month within minutes.
+* **64 × 6 Hexagram & DNA Codon Resonance:** Dividing 384 poles by 6 yields **64 waves** of 6 days each—mirroring both the **64 I Ching hexagrams** (6 lines each) and the **64 DNA codons** (`4³` nucleotide triplets).
+* **3-6-9 Vortex Phase:** Tracks each individual pole (`1–384`) across a continuous `3-6-9` rotational triad.
 
 ---
 
@@ -24,7 +38,7 @@ A lightweight, single-file interactive web application for converting and explor
 In classical Han-dynasty cosmology (developed by scholars such as **Meng Xi** and **Jing Fang**), the 64 hexagrams of the *Book of Changes* (*I Ching*) are mapped onto the solar year to model the waxing and waning of Yin and Yang energy across seasons, months, and days.
 
 ### 1. The Four Principal Hexagrams (*Si Zheng Gua* — Seasons)
-Four cardinal hexagrams are removed from the 64-hexagram pool to preside over the four seasons and their cardinal directions:
+Four cardinal hexagrams are set apart to preside over the four seasons:
 * **Winter (`#29 Kan` — The Abysmal):** Winter Solstice to Spring Equinox. Deep water, endurance, and hidden potential.
 * **Spring (`#51 Zhen` — The Arousing):** Spring Equinox to Summer Solstice. Thunder, awakening, and upward movement.
 * **Summer (`#30 Li` — The Clinging):** Summer Solstice to Autumn Equinox. Fire, radiance, and peak clarity.
@@ -59,7 +73,7 @@ Setting aside the 4 seasonal hexagrams (`#29`, `#30`, `#51`, `#58`), the remaini
 
 1. **Zero Dependencies:** Everything runs in pure vanilla HTML, CSS, and JavaScript—no build tools, servers, or external libraries required.
 2. **Run Locally:** Download `index.html` and open it directly in any desktop or mobile browser.
-3. **Navigate Time:** Use the date picker or the **−1 Year / −1 Day / Today / +1 Day / +1 Year** controls to inspect any past or future date simultaneously across all systems.
+3. **Navigate Time:** Use the date/time pickers or the **−1 Year / −1 Day / Today / +1 Day / +1 Year** controls to inspect any past or future date simultaneously across all systems.
 
 ---
 
