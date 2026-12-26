@@ -285,6 +285,17 @@
         <div class="sub-value" id="mayanSub"></div>
       </div>
 
+<div class="card">
+  <div>
+    <div class="card-header">
+      <span class="card-title">Mayan Tzolk'in</span>
+      <span class="badge">260-Day Sacred</span>
+    </div>
+    <div class="main-value" id="tzolkinMain"></div>
+  </div>
+  <div class="sub-value" id="tzolkinSub"></div>
+</div>
+
       <div class="card">
         <div>
           <div class="card-header">
@@ -441,6 +452,29 @@ function getMayanCalendar(jdn) {
   };
 }
 
+const TZOLKIN_MEANINGS = [
+  "Primordial Waters / Creation", "Wind / Breath & Spirit", "Night / Dream & Temple",
+  "Seed / Abundance & Net", "Serpent / Life Force", "Transformer / World-Bridger",
+  "Deer / Pillar & Hand", "Star / Rabbit & Ripening", "Water / Offering & Rain",
+  "Dog / Loyalty & Guidance", "Monkey / Art & Weaving", "Road / Grass & Journey",
+  "Reed / Authority & Home", "Jaguar / Earth Magic", "Eagle / Vision & Flight",
+  "Vulture / Wisdom & Karma", "Earth / Movement & Quake", "Flint / Mirror & Truth",
+  "Storm / Rain & Cleansing", "Sun / Lord & Enlightenment"
+];
+
+function getTzolkinDetail(jdn) {
+  const days = jdn - 584283;
+  const tone = (((days + 3) % 13) + 13) % 13 + 1;
+  const signIdx = (((days + 19) % 20) + 20) % 20;
+  // Trecena starts on Tone 1 of the current 13-day wave
+  const trecenaSignIdx = (((signIdx - (tone - 1)) % 20) + 20) % 20;
+
+  return {
+    main: `${tone} ${TZOLKIN_NAMES[signIdx]}`,
+    sub: `${TZOLKIN_MEANINGS[signIdx]} • Trecena of 1 ${TZOLKIN_NAMES[trecenaSignIdx]}`
+  };
+}
+
   const KING_WEN_TO_BIN = "63,0,17,34,23,58,2,16,55,59,7,56,61,47,4,8,25,38,3,48,41,37,32,1,57,39,33,30,18,45,28,14,60,15,40,5,53,43,20,10,35,49,31,62,24,6,26,22,29,46,9,36,52,11,13,44,54,27,50,19,51,12,21,42".split(",").map(Number);
 
 function getHexLines(num) {
@@ -572,6 +606,11 @@ function updateUI() {
   const mayan = getMayanCalendar(jdn);
   document.getElementById("mayanMain").textContent = mayan.longCount;
   document.getElementById("mayanSub").textContent = mayan.round;
+  
+  // Tzolkin 
+  const tzolkin = getTzolkinDetail(jdn);
+document.getElementById("tzolkinMain").textContent = tzolkin.main;
+document.getElementById("tzolkinSub").textContent = tzolkin.sub;
 
   // 4. Hebrew
   document.getElementById("hebrewMain").textContent = new Intl.DateTimeFormat("en-u-ca-hebrew", {
@@ -627,8 +666,6 @@ document.getElementById("olympiadSub").textContent = oly.sub;
   document.getElementById("seasonHexMain").textContent = `#${seasonHex} ${HEXAGRAMS[seasonHex].name}`;
   document.getElementById("seasonHexSub").textContent = `${seasonLabel} • ${HEXAGRAMS[seasonHex].desc}`;
   renderHexagram("seasonHexVisual", seasonHex);
-
-
 
   // Monthly Sovereign Hexagram
   const monthIdx = Math.min(11, Math.floor(solarYearProgress * 12));
