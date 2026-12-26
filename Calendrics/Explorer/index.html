@@ -233,34 +233,31 @@
   <input type="time" id="anchorTimePicker" value="19:35" />
   <button onclick="resetAnchor()">Reset (1968-08-08 19:35)</button>
 </div>
-</div>
-</div>
-</div>
 
-    <h2 class="section-title">World Calendars</h2>
-    <div class="grid">
-    
-        <div class="card">
+   <h2 class="section-title">World Calendars</h2>
+<div class="grid">
+
+  <div class="card" style="border-color: rgba(56, 189, 248, 0.4);">
     <div>
-    <div class="card-header">
-    <div class="card" style="border-color: rgba(56, 189, 248, 0.4);">
-  <div>
-    <div class="card-header">
-      <span class="card-title">Elapsed From Anchor</span>
-      <span class="badge">Duration & Cycles</span>
+      <div class="card-header">
+        <span class="card-title">Elapsed From Anchor</span>
+        <span class="badge">Duration & Cycles</span>
+      </div>
+      <div class="main-value" id="spanMain"></div>
     </div>
-    <div class="main-value" id="spanMain"></div>
+    <div class="sub-value" id="spanSub"></div>
   </div>
-  <div class="sub-value" id="spanSub"></div>
-</div>
 
-      <span class="card-title">Lunar Phase</span>
-      <span class="badge">Astronomical</span>
+  <div class="card">
+    <div>
+      <div class="card-header">
+        <span class="card-title">Lunar Phase</span>
+        <span class="badge">Astronomical</span>
+      </div>
+      <div class="main-value" id="lunarMain"></div>
     </div>
-    <div class="main-value" id="lunarMain"></div>
+    <div class="sub-value" id="lunarSub"></div>
   </div>
-  <div class="sub-value" id="lunarSub"></div>
-</div>
     
       <div class="card">
         <div>
@@ -610,6 +607,26 @@ function renderHexagram(containerId, hexNum) {
   });
 }
 
+function updateSpanAndCycles(jdn) {
+  const { targetMs, anchorMs } = getExactTimestamps();
+  const diffMin = Math.floor(Math.abs(targetMs - anchorMs) / 60000);
+  const sign = targetMs >= anchorMs ? "+" : "−";
+  const d = Math.floor(diffMin / 1440);
+  const h = Math.floor((diffMin % 1440) / 60);
+  const m = diffMin % 60;
+  const tzCycles = ((targetMs - anchorMs) / (86400000 * 260)).toFixed(2);
+
+  document.getElementById("spanMain").textContent = `${sign}${d.toLocaleString()}d ${h}h ${m}m`;
+  document.getElementById("spanSub").textContent = `${tzCycles} Tzolk'in cycles (260d) • ${(d / 365.2422).toFixed(2)} solar yrs`;
+
+  const tzIdx = (((jdn - 584283 + 159) % 260) + 260) % 260;
+  const toNext = (260 - tzIdx) % 260 || 260;
+  const nextImix = new Date(currentDate.getTime() + toNext * 86400000).toLocaleDateString("en-US", {
+    timeZone: "UTC", month: "short", day: "numeric", year: "numeric"
+  });
+  document.getElementById("tzolkinSub").textContent += ` • ${Math.floor(Math.abs(tzCycles))} cycles since anchor • Next 1 Imix: ${nextImix} (in ${toNext}d)`;
+}
+
 function updateUI() {
   const yyyy = currentDate.getUTCFullYear();
   const mm = String(currentDate.getUTCMonth() + 1).padStart(2, "0");
@@ -641,6 +658,7 @@ function updateUI() {
   const tzolkin = getTzolkinDetail(jdn);
 document.getElementById("tzolkinMain").textContent = tzolkin.main;
 document.getElementById("tzolkinSub").textContent = tzolkin.sub;
+updateSpanAndCycles(jdn);
 
   // 4. Hebrew
   document.getElementById("hebrewMain").textContent = new Intl.DateTimeFormat("en-u-ca-hebrew", {
