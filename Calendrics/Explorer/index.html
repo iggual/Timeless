@@ -225,7 +225,15 @@
       <button class="primary" onclick="setToday()">Today</button>
       <button onclick="shiftDays(1)">+1 Day</button>
       <button onclick="shiftDays(365)">+1 Year</button>
+      <input type="time" id="timePicker" value="12:00" />
     </div>
+    <div class="controls" style="margin-top: -1rem; border-color: rgba(56, 189, 248, 0.4);">
+  <span class="card-title" style="color: var(--accent);">Anchor Epoch:</span>
+  <input type="date" id="anchorDatePicker" value="1968-08-08" />
+  <input type="time" id="anchorTimePicker" value="19:35" />
+  <button onclick="resetAnchor()">Reset (1968-08-08 19:35)</button>
+</div>
+
 
     <h2 class="section-title">World Calendars</h2>
     <div class="grid">
@@ -233,6 +241,17 @@
         <div class="card">
     <div>
     <div class="card-header">
+    <div class="card" style="border-color: rgba(56, 189, 248, 0.4);">
+  <div>
+    <div class="card-header">
+      <span class="card-title">Elapsed From Anchor</span>
+      <span class="badge">Duration & Cycles</span>
+    </div>
+    <div class="main-value" id="spanMain"></div>
+  </div>
+  <div class="sub-value" id="spanSub"></div>
+</div>
+
       <span class="card-title">Lunar Phase</span>
       <span class="badge">Astronomical</span>
     </div>
@@ -591,6 +610,9 @@ function updateUI() {
 
   const jdn = getJulianDayNumber(currentDate);
 
+
+
+
   // 1. Gregorian
   document.getElementById("gregorianMain").textContent = currentDate.toLocaleDateString("en-US", {
     timeZone: "UTC", weekday: "short", year: "numeric", month: "long", day: "numeric"
@@ -686,6 +708,14 @@ document.getElementById("olympiadSub").textContent = oly.sub;
 function shiftDays(delta) {
   currentDate.setUTCDate(currentDate.getUTCDate() + delta);
   updateUI();
+}
+
+function getExactTimestamps() {
+  const dStr = document.getElementById("datePicker").value;
+  const tStr = document.getElementById("timePicker").value || "00:00";
+  const aDStr = document.getElementById("anchorDatePicker").value || "1968-08-08";
+  const aTStr = document.getElementById("anchorTimePicker").value || "19:35";
+  return { targetMs: Date.parse(`${dStr}T${tStr}:00Z`), anchorMs: Date.parse(`${aDStr}T${aTStr}:00Z`) };
 }
 
 function setToday() {
