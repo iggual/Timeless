@@ -259,6 +259,17 @@
     <div class="sub-value" id="lunarSub"></div>
   </div>
     
+    <div class="card" style="border-color: rgba(251, 191, 36, 0.4);">
+  <div>
+    <div class="card-header">
+      <span class="card-title">Tesla Cycles (384-Pole)</span>
+      <span class="badge gold">13-Moon • 64×6</span>
+    </div>
+    <div class="main-value" id="teslaMain"></div>
+  </div>
+  <div class="sub-value" id="teslaSub"></div>
+</div>
+    
       <div class="card">
         <div>
           <div class="card-header">
@@ -400,6 +411,36 @@ function resetAnchor() {
   updateUI();
 }
 
+const TESLA_MONTHS = [
+  "Impulse", "Oscillation", "Triad", "Resonance", "Flux", "Vortex",
+  "Aether", "Octave", "Culmination", "Induction", "Transmission", "Coherence", "Return"
+];
+// 7 months of 30 days (odd) + 6 months of 29 days (even) = 384 days
+const TESLA_MONTH_DAYS =;
+
+function calcTeslaCycle() {
+  const { targetMs, anchorMs } = getExactTimestamps();
+  const totalDays = Math.floor((targetMs - anchorMs) / 86400000);
+  const cycle = Math.floor(totalDays / 384);
+  const dayOfCycle = ((totalDays % 384) + 384) % 384; // 0 to 383
+
+  let rem = dayOfCycle;
+  let mIdx = 0;
+  while (rem >= TESLA_MONTH_DAYS[mIdx]) {
+    rem -= TESLA_MONTH_DAYS[mIdx];
+    mIdx++;
+  }
+  const dayOfMonth = rem + 1;
+  const wave64 = Math.floor(dayOfCycle / 6) + 1; // 1 to 64 (Hexagram / Codon wave)
+  const line6 = (dayOfCycle % 6) + 1;           // 1 to 6
+  const vortex369 = [3, 6, 9][dayOfCycle % 3];
+
+  return {
+    main: `Cycle ${cycle} • M${mIdx + 1} ${TESLA_MONTHS[mIdx]} • D${dayOfMonth}`,
+    sub: `Pole ${dayOfCycle + 1}/384 • Wave ${wave64}/64 (Line ${line6}) • Vortex ${vortex369}`
+  };
+}
+
 function calcOlympiad(jdn) {
   // Derive Julian year from JDN so it aligns strictly with the Julian calendar
   const c = jdn + 32082;
@@ -424,7 +465,6 @@ function calcMoon(jdn) {
   const names = ["New Moon","Waxing Crescent","First Quarter","Waxing Gibbous","Full Moon","Waning Gibbous","Last Quarter","Waning Crescent"];
   return { label: names[Math.floor(((age + 1.845) / 29.530588853) * 8) % 8], info: `Illumination: ${illum}% • Age: ${age.toFixed(1)}d` };
 }
-
 
   let currentDate = new Date();
 
@@ -635,9 +675,6 @@ function updateUI() {
 
   const jdn = getJulianDayNumber(currentDate);
 
-
-
-
   // 1. Gregorian
   document.getElementById("gregorianMain").textContent = currentDate.toLocaleDateString("en-US", {
     timeZone: "UTC", weekday: "short", year: "numeric", month: "long", day: "numeric"
@@ -697,6 +734,11 @@ document.getElementById("lunarSub").textContent = moon.info;
 document.getElementById("olympiadMain").textContent = oly.main;
 document.getElementById("olympiadSub").textContent = oly.sub;
 
+  //Tesla Cycles 
+const tesla = calcTeslaCycle();
+document.getElementById("teslaMain").textContent = tesla.main;
+document.getElementById("teslaSub").textContent = tesla.sub;
+
   // Seasonal Cardinal Hexagram
   let seasonHex = 29; // Winter (Kan)
   let seasonLabel = "Winter Solstice — Equinox";
@@ -749,6 +791,7 @@ function setToday() {
   currentDate = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
   updateUI();
 }
+
 
 document.getElementById("datePicker").addEventListener("change", (e) => {
   if (!e.target.value) return;
