@@ -411,33 +411,25 @@ function resetAnchor() {
   updateUI();
 }
 
-const TESLA_MONTHS = [
-  "Impulse", "Oscillation", "Triad", "Resonance", "Flux", "Vortex",
-  "Aether", "Octave", "Culmination", "Induction", "Transmission", "Coherence", "Return"
-];
-// 7 months of 30 days (odd) + 6 months of 29 days (even) = 384 days
-const TESLA_MONTH_DAYS =;
+const TESLA_NAMES = "Impulse,Oscillation,Triad,Resonance,Flux,Vortex,Aether,Octave,Culmination,Induction,Transmission,Coherence,Return".split(",");
+const TESLA_DAYS = "30,29,30,29,30,29,30,29,30,29,30,29,30".split(",").map(Number);
 
-function calcTeslaCycle() {
-  const { targetMs, anchorMs } = getExactTimestamps();
-  const totalDays = Math.floor((targetMs - anchorMs) / 86400000);
-  const cycle = Math.floor(totalDays / 384);
-  const dayOfCycle = ((totalDays % 384) + 384) % 384; // 0 to 383
-
-  let rem = dayOfCycle;
-  let mIdx = 0;
-  while (rem >= TESLA_MONTH_DAYS[mIdx]) {
-    rem -= TESLA_MONTH_DAYS[mIdx];
-    mIdx++;
+function computeTesla(julianDay) {
+  const elapsed = julianDay - 2399116;
+  const cycleNum = Math.floor(elapsed / 384);
+  let rem = ((elapsed % 384) + 384) % 384;
+  const pole = rem + 1;
+  let monthIdx = 0;
+  while (rem >= TESLA_DAYS[monthIdx]) {
+    rem -= TESLA_DAYS[monthIdx];
+    monthIdx++;
   }
-  const dayOfMonth = rem + 1;
-  const wave64 = Math.floor(dayOfCycle / 6) + 1; // 1 to 64 (Hexagram / Codon wave)
-  const line6 = (dayOfCycle % 6) + 1;           // 1 to 6
-  const vortex369 = [3, 6, 9][dayOfCycle % 3];
-
+  const wave = Math.floor((pole - 1) / 6) + 1;
+  const line = ((pole - 1) % 6) + 1;
+  const triad = (pole % 3 === 1) ? 3 : (pole % 3 === 2 ? 6 : 9);
   return {
-    main: `Cycle ${cycle} • M${mIdx + 1} ${TESLA_MONTHS[mIdx]} • D${dayOfMonth}`,
-    sub: `Pole ${dayOfCycle + 1}/384 • Wave ${wave64}/64 (Line ${line6}) • Vortex ${vortex369}`
+    main: `Cycle ${cycleNum} • M${monthIdx + 1} ${TESLA_NAMES[monthIdx]} • D${rem + 1}`,
+    sub: `Pole ${pole}/384 • Wave ${wave}/64 (Line ${line}) • Vortex ${triad} • Epoch: Jun 15, 1856`
   };
 }
 
@@ -657,7 +649,9 @@ function updateSpanAndCycles(jdn) {
   const tzCycles = ((targetMs - anchorMs) / (86400000 * 260)).toFixed(2);
 
   document.getElementById("spanMain").textContent = `${sign}${d.toLocaleString()}d ${h}h ${m}m`;
-  document.getElementById("spanSub").textContent = `${tzCycles} Tzolk'in cycles (260d) • ${(d / 365.2422).toFixed(2)} solar yrs`;
+  
+const tCycles = ((targetMs - anchorMs) / (86400000 * 384)).toFixed(2);
+document.getElementById("spanSub").textContent = `${tzCycles} Tzolk'in (260d) • ${tCycles} Tesla (384d) • ${(d / 365.2422).toFixed(2)} solar yrs`;
 
   const tzIdx = (((jdn - 584283 + 159) % 260) + 260) % 260;
   const toNext = (260 - tzIdx) % 260 || 260;
@@ -735,7 +729,7 @@ document.getElementById("olympiadMain").textContent = oly.main;
 document.getElementById("olympiadSub").textContent = oly.sub;
 
   //Tesla Cycles 
-const tesla = calcTeslaCycle();
+const tesla = computeTesla(jdn);
 document.getElementById("teslaMain").textContent = tesla.main;
 document.getElementById("teslaSub").textContent = tesla.sub;
 
@@ -803,7 +797,6 @@ document.getElementById("datePicker").addEventListener("change", (e) => {
 ["timePicker", "anchorDatePicker", "anchorTimePicker"].forEach(id => {
   document.getElementById(id).addEventListener("change", updateUI);
 });
-
 
 setToday();
 </script>
