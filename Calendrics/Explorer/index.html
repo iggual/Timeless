@@ -229,6 +229,18 @@
 
     <h2 class="section-title">World Calendars</h2>
     <div class="grid">
+    
+        <div class="card">
+    <div>
+    <div class="card-header">
+      <span class="card-title">Lunar Phase</span>
+      <span class="badge">Astronomical</span>
+    </div>
+    <div class="main-value" id="lunarMain"></div>
+  </div>
+  <div class="sub-value" id="lunarSub"></div>
+</div>
+    
       <div class="card">
         <div>
           <div class="card-header">
@@ -250,6 +262,17 @@
         </div>
         <div class="sub-value" id="julianSub"></div>
       </div>
+
+<div class="card">
+  <div>
+    <div class="card-header">
+      <span class="card-title">Greek Olympiad</span>
+      <span class="badge">Historical</span>
+    </div>
+    <div class="main-value" id="olympiadMain"></div>
+  </div>
+  <div class="sub-value" id="olympiadSub"></div>
+</div>
 
       <div class="card">
         <div>
@@ -295,7 +318,7 @@
         <div class="sub-value" id="chineseSub"></div>
       </div>
     </div>
-
+    
     <h2 class="section-title gold">I Ching Cosmological Cycle (Gua Qi)</h2>
     <div class="grid">
       <div class="card iching-card">
@@ -342,7 +365,32 @@
   document.body.insertAdjacentHTML("afterbegin", `<div style="background:#ef4444;color:#fff;padding:12px;font-family:monospace;">Error on line ${line}: ${msg}</div>`);
 };
 
-  
+function calcOlympiad(jdn) {
+  // Derive Julian year from JDN so it aligns strictly with the Julian calendar
+  const c = jdn + 32082;
+  const d = Math.floor((4 * c + 3) / 1461);
+  const e = c - Math.floor((1461 * d) / 4);
+  const m = Math.floor((5 * e + 2) / 153);
+  const julianYear = d - 4800 + Math.floor(m / 10);
+
+  const totalYears = julianYear - 2020;
+  const olympiad = Math.floor(totalYears / 4);
+  const cycleYear = ((totalYears % 4) + 4) % 4;
+
+  return {
+    main: `Year ${totalYears} (Olympiad ${olympiad}. ${cycleYear})`,
+    sub: `Julian-aligned • Cycle Year ${cycleYear} of 0–3`
+  };
+}
+
+function calcMoon(jdn) {
+  const age = (((jdn - 2451550.1) % 29.530588853) + 29.530588853) % 29.530588853;
+  const illum = Math.round((1 - Math.cos((age / 29.530588853) * 2 * Math.PI)) * 50);
+  const names = ["New Moon","Waxing Crescent","First Quarter","Waxing Gibbous","Full Moon","Waning Gibbous","Last Quarter","Waning Crescent"];
+  return { label: names[Math.floor(((age + 1.845) / 29.530588853) * 8) % 8], info: `Illumination: ${illum}% • Age: ${age.toFixed(1)}d` };
+}
+
+
   let currentDate = new Date();
 
 const SOVEREIGN_12 = "24,19,11,34,43,1,44,33,12,20,23,2".split(",").map(Number);
@@ -543,14 +591,24 @@ function updateUI() {
   }).format(currentDate);
   document.getElementById("chineseMain").textContent = chineseFull;
   document.getElementById("chineseSub").textContent = "Traditional Lunisolar Sexagenary Cycle";
+  
+  // 7. Moon
+  const moon = calcMoon(jdn);
+document.getElementById("lunarMain").textContent = moon.label;
+document.getElementById("lunarSub").textContent = moon.info;
 
-  // 7. I Ching Calculations (Anchored to Dec 21 Winter Solstice)
+  // 8. I Ching Calculations (Anchored to Dec 21 Winter Solstice)
   let solstice = new Date(Date.UTC(yyyy, 11, 21));
   if (currentDate < solstice) {
     solstice = new Date(Date.UTC(yyyy - 1, 11, 21));
   }
   const daysSinceSolstice = Math.floor((currentDate - solstice) / (1000 * 60 * 60 * 24));
   const solarYearProgress = (daysSinceSolstice % 365.2422) / 365.2422;
+  
+  // Olympiad 
+ const oly = calcOlympiad(jdn);
+document.getElementById("olympiadMain").textContent = oly.main;
+document.getElementById("olympiadSub").textContent = oly.sub;
 
   // Seasonal Cardinal Hexagram
   let seasonHex = 29; // Winter (Kan)
@@ -569,6 +627,8 @@ function updateUI() {
   document.getElementById("seasonHexMain").textContent = `#${seasonHex} ${HEXAGRAMS[seasonHex].name}`;
   document.getElementById("seasonHexSub").textContent = `${seasonLabel} • ${HEXAGRAMS[seasonHex].desc}`;
   renderHexagram("seasonHexVisual", seasonHex);
+
+
 
   // Monthly Sovereign Hexagram
   const monthIdx = Math.min(11, Math.floor(solarYearProgress * 12));
