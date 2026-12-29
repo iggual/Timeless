@@ -1,4 +1,4 @@
-# World Calendar & I Ching Explorer
+# Timeless Explorer
 
 A lightweight, single-file interactive web application for converting and exploring dates across historical, religious, astronomical, and cosmological timekeeping systems—including a **384-Pole Tesla Cycle** engine and a traditional **I Ching (*Gua Qi*) Cosmological Cycle** tracker.
 
