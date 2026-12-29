@@ -4,14 +4,14 @@ A lightweight, single-file interactive web application for converting and explor
 
 ---
 
-## ✨ Features
+## Features
 
-### ⏱️ Live Clock, Timers & Anchor Epoch
+### Live Clock, Timers & Anchor Epoch
 * **Live Local Time:** Real-time `HH:MM:SS` readout with automatic timezone detection.
 * **Stopwatch & Countdown Timer:** Built-in precision timer featuring a synthesized **432 Hz harmonic triad chime** (`432 → 540 → 648 → 864 Hz`) via the Web Audio API upon countdown completion.
 * **Anchor Epoch Comparison:** Compare any selected date and time against a customizable reference timestamp (defaulted to `1968-08-08 19:35`) to measure exact elapsed **days, hours, and minutes**, completed **260-day Tzolk'in cycles**, **384-day Tesla cycles**, and **solar years**.
 
-### 🌍 World & Astronomical Calendars
+### World & Astronomical Calendars
 * **Gregorian Calendar:** Standard civil solar calendar accompanied by the continuous **Julian Day Number (JDN)** astronomical day count.
 * **Julian Calendar:** Historical solar reckoning showing the exact day offset relative to the Gregorian calendar.
 * **Olympiad Calendar:** Julian-aligned 4-year cycle tracking anchored to `2020 = Year 0` (`Olympiad 0.0`).
@@ -24,7 +24,7 @@ A lightweight, single-file interactive web application for converting and explor
 
 ---
 
-## ⚡ Tesla Cycles (384-Pole Alternator & 13-Moon System)
+## Tesla Cycles (384-Pole Alternator & 13-Moon System)
 
 Inspired by Nikola Tesla's **384-pole high-frequency alternator** (`3 × 128` / `6 × 64`) and anchored to his birth in Smiljan (**July 10, 1856 Gregorian / June 28, 1856 Julian**, `JDN 2399141`), this system bridges electromagnetic, lunar, and genetic symmetries:
 * **13-Moon Lunar Alignment (`384 ÷ 13 = 29.5385` days):** Each 384-day cycle is divided into 13 alternating 30-day and 29-day months (*Impulse, Oscillation, Triad, Resonance, Flux, Vortex, Aether, Octave, Culmination, Induction, Transmission, Coherence, Return*), matching the `29.5306`-day synodic lunar month within minutes.
@@ -33,7 +33,7 @@ Inspired by Nikola Tesla's **384-pole high-frequency alternator** (`3 × 128` / 
 
 ---
 
-## ☯️ I Ching Cosmological Cycle (*Gua Qi*)
+## I Ching Cosmological Cycle (*Gua Qi*)
 
 In classical Han-dynasty cosmology (developed by scholars such as **Meng Xi** and **Jing Fang**), the 64 hexagrams of the *Book of Changes* (*I Ching*) are mapped onto the solar year to model the waxing and waning of Yin and Yang energy across seasons, months, and days.
 
@@ -69,7 +69,7 @@ Setting aside the 4 seasonal hexagrams (`#29`, `#30`, `#51`, `#58`), the remaini
 
 ---
 
-## 🚀 Usage
+## Usage
 
 1. **Zero Dependencies:** Everything runs in pure vanilla HTML, CSS, and JavaScript—no build tools, servers, or external libraries required.
 2. **Run Locally:** Download `index.html` and open it directly in any desktop or mobile browser.
@@ -77,6 +77,6 @@ Setting aside the 4 seasonal hexagrams (`#29`, `#30`, `#51`, `#58`), the remaini
 
 ---
 
-## 📄 License
+## License
 
 Open-source and free to use, modify, and share.
