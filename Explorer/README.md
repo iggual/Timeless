@@ -11,7 +11,7 @@ A lightweight interactive web application for converting and exploring dates acr
 * **Stopwatch & Countdown Timer:** Built-in precision timer featuring a synthesized **432 Hz harmonic triad chime** (`432 → 540 → 648 → 864 Hz`) via the Web Audio API upon countdown completion.
 * **Anchor Epoch Comparison:** Compare any selected date and time against a customizable reference timestamp (defaulted to `1968-08-08 19:35`) to measure exact elapsed **days, hours, and minutes**, completed **260-day Tzolk'in cycles**, **384-day Tesla cycles**, and **solar years**.
 
-### Scientific Metronome & Signal Trigger
+### [Scientific Metronome](METRONOME.md) & Signal Trigger
 
 * **Dual Operating Modes:** Switch between **Audio Mode** (`30.00` to `260.00 BPM`) for musical practice and **Trigger Mode** (`0.17 Hz` to `20.00 kHz` / `10` to `1,200,000 BPM`) for prototyping ZVS drivers and optical Tesla coil interrupters via an audio output jack.
 * **432 Hz Harmonic Synthesis:** Produces low-pass filtered square clicks tuned to `864 Hz` on accents (orange LED) and `432 Hz` on standard beats (cyan LED), with a one-click **Accent** toggle for uniform pulse trains.
