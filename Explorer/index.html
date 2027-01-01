@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="css/style.css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Timeless Explorer</title>
+
+</head>
+<body>
+
+  <div class="container">
+    <header>
+       <div class="grid">
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">Local Time</span>
+      <span class="badge">Live</span>
+    </div>
+    <div id="liveClock" style="font-size:2.4rem;font-weight:700;font-variant-numeric:tabular-nums;">00:00:00</div>
+    <div class="sub-value" id="liveTz"></div>
+  </div>
+  
+  <div class="card">
+    <div style="margin-bottom:0.6rem;">
+      <div class="card-title" style="margin-bottom:0.5rem;">Stopwatch / Countdown</div>
+      <div style="display:flex;gap:0.4rem;">
+        <button id="btnSw" class="primary" onclick="switchTimerMode('sw')">Stopwatch</button>
+        <button id="btnCd" onclick="switchTimerMode('cd')">Countdown</button>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;margin:0.4rem 0;">
+      <div id="timerReadout" style="font-size:2.2rem;font-weight:700;font-variant-numeric:tabular-nums;">00:00:00</div>
+      <span id="cdInputWrap" style="display:none;align-items:center;gap:0.35rem;color:var(--muted);font-size:0.9rem;">
+        <input type="number" id="cdMins" value="5" min="1" onchange="resetTimer()" style="width:65px;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:0.35rem;font-size:0.95rem;" /> min
+      </span>
+    </div>
+    <div style="display:flex;gap:0.5rem;">
+      <button id="btnStartPause" class="primary" onclick="toggleTimer()">Start</button>
+      <button onclick="resetTimer()">Reset</button>
+    </div>
+  </div>
+
+<!-- METRONOME-->
+
+<div class="card" id="metronome-card">
+  <div class="card-header">
+    <span class="card-title">Scientific Metronome</span>
+  </div>
+
+  <!-- Row 2: Mode toggle + Tempo / Hz badge -->
+  <div class="metro-sub-header">
+    <div class="metro-mode-toggle" role="group" aria-label="Metronome mode">
+      <button type="button" class="metro-mode-btn active" data-metro-mode="audio">Audio</button>
+      <button type="button" class="metro-mode-btn trigger-mode" data-metro-mode="trigger">Trigger</button>
+    </div>
+    <span class="badge gold" id="metro-tempo-name">Moderato</span>
+  </div>
+
+  <!-- Row 3: Editable Float BPM/Hz + Beat LEDs -->
+  <div class="metro-display">
+    <div class="metro-bpm-edit-wrap">
+      <input
+        type="number"
+        id="metro-bpm-val"
+        class="metro-bpm-input"
+        min="10"
+        max="1200000"
+        step="0.01"
+        value="108.00"
+        inputmode="decimal"
+        aria-label="Tempo value"
+      />
+      <button type="button" class="metro-unit-btn" id="metro-unit-btn" title="Switch between BPM and Hz">BPM</button>
+    </div>
+    <div class="metro-pulse-row" id="metro-pulse-dots" aria-label="Beat indicator"></div>
+  </div>
+
+  <!-- Row 4: BPM / Hz Slider -->
+  <input
+    type="range"
+    id="metro-slider"
+    class="metro-slider"
+    min="30"
+    max="260"
+    step="0.1"
+    value="108"
+    aria-label="Tempo slider"
+  />
+
+  <!-- Row 5: Full-width Constants Selector -->
+  <div class="metro-preset-row">
+    <select id="metro-preset-select" class="metro-select" aria-label="Harmonic BPM Constants">
+      <option value="custom">Custom Frequency / BPM</option>
+      <optgroup label="Schumann Sub-Harmonics (Audio & Trigger)">
+        <option value="58.73">Schumann ÷8 — 58.73 BPM (0.98 Hz)</option>
+        <option value="78.30">Schumann ×10 — 78.30 BPM (1.31 Hz)</option>
+        <option value="117.45">Schumann ×15 — 117.45 BPM (1.96 Hz)</option>
+        <option value="156.60">Schumann ×20 — 156.60 BPM (2.61 Hz)</option>
+      </optgroup>
+      <optgroup label="Schumann & ZVS Trigger (Hz)">
+        <option value="469.80">Schumann 1st — 7.83 Hz (469.80 BPM)</option>
+        <option value="858.00">Schumann 2nd — 14.30 Hz (858.00 BPM)</option>
+        <option value="1248.00">Schumann 3rd — 20.80 Hz (1248 BPM)</option>
+        <option value="25920.00">432 Hz Carrier — 432 Hz (25,920 BPM)</option>
+        <option value="60000.00">1 kHz Pulse — 1.00 kHz (60,000 BPM)</option>
+        <option value="600000.00">10 kHz Ultrasonic — 10.0 kHz</option>
+        <option value="1200000.00">20 kHz Max Audio — 20.0 kHz</option>
+      </optgroup>
+      <optgroup label="Golden Ratio (Φ)">
+        <option value="61.80">100 ÷ Φ — 61.80 BPM (1.03 Hz)</option>
+        <option value="97.08">60 × Φ — 97.08 BPM (1.62 Hz)</option>
+        <option value="161.80">100 × Φ — 161.80 BPM (2.70 Hz)</option>
+      </optgroup>
+      <optgroup label="432 Hz & Natural">
+        <option value="60.00">Solar 1 Hz — 60.00 BPM (1.00 Hz)</option>
+        <option value="108.00" selected>432 ÷ 4 — 108.00 BPM (1.80 Hz)</option>
+        <option value="144.00">432 ÷ 3 / Fib — 144.00 BPM (2.40 Hz)</option>
+      </optgroup>
+    </select>
+  </div>
+
+  <!-- Row 6: Accent Button + Exotic Time Signatures -->
+  <div class="metro-sub-controls">
+    <button type="button" class="metro-accent-btn active" id="metro-accent-btn" title="Toggle beat accents">
+      Accent
+    </button>
+    <select id="metro-sig-select" class="metro-select" aria-label="Time signature">
+      <option value="2">2/4</option>
+      <option value="3">3/4</option>
+      <option value="4" selected>4/4</option>
+      <option value="5">5/4</option>
+      <option value="6">6/8</option>
+      <option value="7">7/8 (3+2+2)</option>
+      <option value="9">9/8 (3+3+3)</option>
+      <option value="11">11/8 (3+3+3+2)</option>
+      <option value="12">12/8 (3+3+3+3)</option>
+      <option value="13">13/8 (3+3+3+2+2)</option>
+    </select>
+  </div>
+
+  <!-- Row 7: Trigger Mode Pulse Width Panel -->
+  <div class="metro-trigger-panel" id="metro-trigger-panel">
+    <div class="metro-trigger-header">
+      <span>Pulse Width: <strong class="metro-trigger-val" id="metro-pw-val">10 ms</strong></span>
+      <span>Duty: <strong class="metro-trigger-val" id="metro-duty-val">1.8%</strong></span>
+    </div>
+    <input
+      type="range"
+      id="metro-pw-slider"
+      class="metro-pw-slider"
+      min="1"
+      max="100"
+      step="1"
+      value="10"
+      aria-label="Trigger pulse width in milliseconds"
+    />
+  </div>
+
+  <!-- Row 8: Equal-Sized Start/Stop & Tap Buttons -->
+  <div class="metro-controls-dual">
+    <button type="button" class="primary" id="metro-toggle-btn">Start</button>
+    <button type="button" class="metro-btn-secondary" id="metro-tap-btn" title="Tap tempo (averages last 4–8 taps)">Tap</button>
+  </div>
+</div>
+
+</div>
+
+      <h1>Timeless Explorer</h1>
+      <p class="subtitle">Convert any date across ancient, religious, astronomical, and cosmological calendars</p>
+    </header>
+
+    <div class="controls">
+      <button onclick="shiftDays(-365)">−1 Year</button>
+      <button onclick="shiftDays(-1)">−1 Day</button>
+      <input type="date" id="datePicker" />
+      <button class="primary" onclick="setToday()">Today</button>
+      <button onclick="shiftDays(1)">+1 Day</button>
+      <button onclick="shiftDays(365)">+1 Year</button>
+      <input type="time" id="timePicker" value="12:00" />
+    </div>
+    <div class="controls" style="margin-top: -1rem; border-color: rgba(56, 189, 248, 0.4);">
+  <span class="card-title" style="color: var(--accent);">Anchor Epoch:</span>
+  <input type="date" id="anchorDatePicker" value="1968-08-08" />
+  <input type="time" id="anchorTimePicker" value="20:35" />
+  <button onclick="resetAnchor()">Reset (1968-08-08 20:35)</button>
+</div>
+
+   <h2 class="section-title">World Calendars</h2>
+<div class="grid">
+
+  <div class="card" style="border-color: rgba(56, 189, 248, 0.4);">
+    <div>
+      <div class="card-header">
+        <span class="card-title">Elapsed From Anchor</span>
+        <span class="badge">Duration & Cycles</span>
+      </div>
+      <div class="main-value" id="spanMain"></div>
+    </div>
+    <div class="sub-value" id="spanSub"></div>
+  </div>
+
+  <div class="card">
+    <div>
+      <div class="card-header">
+        <span class="card-title">Lunar Phase</span>
+        <span class="badge">Astronomical</span>
+      </div>
+      <div class="main-value" id="lunarMain"></div>
+    </div>
+    <div class="sub-value" id="lunarSub"></div>
+  </div>
+    
+    <div class="card" style="border-color: rgba(251, 191, 36, 0.4);">
+  <div>
+    <div class="card-header">
+      <span class="card-title">Tesla Cycles (384-Pole)</span>
+      <span class="badge gold">13-Moon • 64×6</span>
+    </div>
+    <div class="main-value" id="teslaMain"></div>
+  </div>
+  <div class="sub-value" id="teslaSub"></div>
+</div>
+    
+      <div class="card">
+        <div>
+          <div class="card-header">
+            <span class="card-title">Gregorian</span>
+            <span class="badge">Solar</span>
+          </div>
+          <div class="main-value" id="gregorianMain"></div>
+        </div>
+        <div class="sub-value" id="gregorianSub"></div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-header">
+            <span class="card-title">Julian</span>
+            <span class="badge">Historical Solar</span>
+          </div>
+          <div class="main-value" id="julianMain"></div>
+        </div>
+        <div class="sub-value" id="julianSub"></div>
+      </div>
+
+<div class="card">
+  <div>
+    <div class="card-header">
+      <span class="card-title">Greek Olympiad</span>
+      <span class="badge">Historical</span>
+    </div>
+    <div class="main-value" id="olympiadMain"></div>
+  </div>
+  <div class="sub-value" id="olympiadSub"></div>
+</div>
+
+      <div class="card">
+        <div>
+          <div class="card-header">
+            <span class="card-title">Mayan</span>
+            <span class="badge">Mesoamerican</span>
+          </div>
+          <div class="main-value" id="mayanMain"></div>
+        </div>
+        <div class="sub-value" id="mayanSub"></div>
+      </div>
+
+<div class="card">
+  <div>
+    <div class="card-header">
+      <span class="card-title">Mayan Tzolk'in</span>
+      <span class="badge">260-Day Sacred</span>
+    </div>
+    <div class="main-value" id="tzolkinMain"></div>
+  </div>
+  <div class="sub-value" id="tzolkinSub"></div>
+</div>
+
+      <div class="card">
+        <div>
+          <div class="card-header">
+            <span class="card-title">Hebrew</span>
+            <span class="badge">Lunisolar</span>
+          </div>
+          <div class="main-value" id="hebrewMain"></div>
+        </div>
+        <div class="sub-value" id="hebrewSub"></div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-header">
+            <span class="card-title">Islamic (Hijri)</span>
+            <span class="badge">Lunar</span>
+          </div>
+          <div class="main-value" id="islamicMain"></div>
+        </div>
+        <div class="sub-value" id="islamicSub"></div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-header">
+            <span class="card-title">Chinese</span>
+            <span class="badge">Lunisolar</span>
+          </div>
+          <div class="main-value" id="chineseMain"></div>
+        </div>
+        <div class="sub-value" id="chineseSub"></div>
+      </div>
+    </div>
+    
+    <h2 class="section-title gold">I Ching Cosmological Cycle (Gua Qi)</h2>
+    <div class="grid">
+      <div class="card iching-card">
+        <div class="iching-info">
+          <div class="card-header">
+            <span class="card-title">Four Principal Hexagrams</span>
+            <span class="badge gold">Season</span>
+          </div>
+          <div class="main-value" id="seasonHexMain"></div>
+          <div class="sub-value" id="seasonHexSub"></div>
+        </div>
+        <div class="hexagram-box" id="seasonHexVisual"></div>
+      </div>
+
+      <div class="card iching-card">
+        <div class="iching-info">
+          <div class="card-header">
+            <span class="card-title">12 Sovereign Hexagrams</span>
+            <span class="badge gold">Solar Month</span>
+          </div>
+          <div class="main-value" id="monthHexMain"></div>
+          <div class="sub-value" id="monthHexSub"></div>
+        </div>
+        <div class="hexagram-box" id="monthHexVisual"></div>
+      </div>
+
+      <div class="card iching-card">
+        <div class="iching-info">
+          <div class="card-header">
+            <span class="card-title">60 Meng Xi Cycle</span>
+            <span class="badge gold">6-Day Period</span>
+          </div>
+          <div class="main-value" id="dayHexMain"></div>
+          <div class="sub-value" id="dayHexSub"></div>
+        </div>
+        <div class="hexagram-box" id="dayHexVisual"></div>
+      </div>
+    </div>
+  </div>
+   <script src="js/data.js"></script>
+<script src="js/calendrics.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
