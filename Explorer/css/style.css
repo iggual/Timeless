@@ -1,0 +1,555 @@
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --gold: #fbbf24;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 2rem 1rem;
+    }
+    
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+      background: var(--card);
+      padding: 1rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 2rem;
+    }
+
+    input[type="date"], input[type="time"] {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.6rem 1rem;
+      border-radius: 8px;
+      font-size: 1rem;
+      color-scheme: dark;
+    }
+
+    button {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.6rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all 0.15s ease;
+    }
+
+    button:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    button.primary {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    button.primary:hover {
+      opacity: 0.9;
+      color: #0f172a;
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      margin-bottom: 1rem;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .section-title.gold {
+      color: var(--gold);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+    }
+
+    .card-title {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+    }
+
+    .badge.gold {
+      background: rgba(251, 191, 36, 0.15);
+      color: var(--gold);
+    }
+
+    .main-value {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    .sub-value {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Hexagram Visual Styling */
+    .iching-card {
+      flex-direction: row;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .iching-info {
+      flex: 1;
+    }
+
+    .hexagram-box {
+      display: flex;
+      flex-direction: column-reverse;
+      gap: 6px;
+      padding: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      min-width: 84px;
+    }
+
+    .line-yang {
+      height: 7px;
+      width: 60px;
+      background: var(--gold);
+      border-radius: 2px;
+    }
+
+    .line-yin {
+      height: 7px;
+      width: 60px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .line-yin span {
+      width: 26px;
+      height: 100%;
+      background: var(--gold);
+      border-radius: 2px;
+    }
+    
+       .line-yin span {
+      width: 26px;
+      height: 100%;
+      background: var(--gold);
+      border-radius: 2px;
+    }
+    
+/* === Clever Metronome Card (Mobile-Friendly Layout) === */
+.metro-sub-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+}
+
+.metro-mode-toggle {
+  display: inline-flex;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 2px;
+}
+
+.metro-mode-btn {
+  background: transparent;
+  color: var(--muted);
+  border: none;
+  border-radius: 4px;
+  padding: 0.25rem 0.6rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.metro-mode-btn.active {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.metro-mode-btn.trigger-mode.active {
+  background: #f97316;
+  color: #0f172a;
+}
+
+/* Editable Float BPM Readout + Pulse Dots */
+.metro-display {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 0.35rem 0 0.7rem;
+}
+
+.metro-bpm-edit-wrap {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3rem;
+}
+
+#metronome-card input[type="number"].metro-bpm-input {
+  width: 6.4rem;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid transparent;
+  border-bottom: 1px dashed var(--border);
+  border-radius: 4px;
+  padding: 0.1rem 0.2rem;
+  font-size: 1.85rem;
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  -moz-appearance: textfield;
+}
+
+#metronome-card input[type="number"].metro-bpm-input::-webkit-inner-spin-button,
+#metronome-card input[type="number"].metro-bpm-input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+#metronome-card input[type="number"].metro-bpm-input:hover,
+#metronome-card input[type="number"].metro-bpm-input:focus {
+  background: var(--bg);
+  border-color: var(--accent);
+  outline: none;
+}
+
+.metro-bpm-unit {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Glowing Beat Indicator Lights */
+.metro-pulse-row {
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.metro-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  transition: transform 0.06s ease, background-color 0.06s ease, box-shadow 0.06s ease;
+}
+
+.metro-dot.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 10px var(--accent), 0 0 18px rgba(56, 189, 248, 0.45);
+  transform: scale(1.25);
+}
+
+.metro-dot.active.accent {
+  background: #f97316;
+  border-color: #fb923c;
+  box-shadow: 0 0 12px #f97316, 0 0 22px rgba(249, 115, 22, 0.65);
+  transform: scale(1.3);
+}
+
+/* Range Slider Bar */
+#metronome-card input[type="range"].metro-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--accent) 0%,
+    var(--accent) var(--metro-progress, 34%),
+    var(--border) var(--metro-progress, 34%),
+    var(--border) 100%
+  );
+  outline: none;
+  cursor: pointer;
+  margin: 0.25rem 0 0.75rem;
+}
+
+#metronome-card input[type="range"].metro-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--text);
+  box-shadow: 0 0 6px rgba(56, 189, 248, 0.6);
+  cursor: pointer;
+}
+
+#metronome-card input[type="range"].metro-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--text);
+  box-shadow: 0 0 6px rgba(56, 189, 248, 0.6);
+  cursor: pointer;
+}
+
+/* Stacked Controls for Mobile Clarity */
+.metro-preset-row {
+  margin-bottom: 0.5rem;
+}
+
+.metro-preset-row select {
+  width: 100%;
+}
+
+.metro-sub-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+}
+
+.metro-select {
+  min-height: 2.25rem;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0 0.6rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.metro-select:hover,
+.metro-select:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+.metro-accent-btn {
+  min-height: 2.25rem;
+  padding: 0 0.65rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.metro-accent-btn.active {
+  color: #fb923c;
+  border-color: rgba(249, 115, 22, 0.55);
+  background: rgba(249, 115, 22, 0.12);
+}
+
+/* Trigger Mode Pulse Width Panel */
+.metro-trigger-panel {
+  display: none;
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(249, 115, 22, 0.35);
+  border-radius: 6px;
+  padding: 0.55rem 0.65rem;
+  margin-bottom: 0.65rem;
+}
+
+.metro-trigger-panel.visible {
+  display: block;
+}
+
+.metro-trigger-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-bottom: 0.4rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.metro-trigger-val {
+  color: #fb923c;
+  font-weight: 700;
+}
+
+#metronome-card input[type="range"].metro-pw-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    #f97316 0%,
+    #f97316 var(--pw-progress, 15%),
+    var(--border) var(--pw-progress, 15%),
+    var(--border) 100%
+  );
+  outline: none;
+  cursor: pointer;
+}
+
+#metronome-card input[type="range"].metro-pw-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #f97316;
+  border: 2px solid var(--text);
+  cursor: pointer;
+}
+
+#metronome-card input[type="range"].metro-pw-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #f97316;
+  border: 2px solid var(--text);
+  cursor: pointer;
+}
+
+/* Equal-width 2-button bottom row */
+.metro-controls-dual {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.metro-controls-dual button {
+  width: 100%;
+  min-height: 2.5rem;
+  padding: 0.55rem 0.75rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.metro-btn-secondary {
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.metro-btn-secondary:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+/* Compact dots automatically when exotic meters (7/8 - 13/8) are active */
+.metro-pulse-row.compact {
+  gap: 0.24rem;
+}
+
+.metro-pulse-row.compact .metro-dot {
+  width: 7px;
+  height: 7px;
+}
+
+/* Unit toggle button (BPM <-> Hz in Trigger mode) */
+.metro-unit-btn {
+  background: var(--bg);
+  color: var(--accent);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.15rem 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.metro-unit-btn:hover {
+  border-color: var(--accent);
+}
