@@ -28,7 +28,7 @@
 - [ ] **Anchor Reflection:** `Mirror Anchor` button to jump to the symmetrical reflection across the Anchor Epoch (`Anchor - Elapsed` ↔ `Anchor + Elapsed`).
 - [ ] **Curated & Custom Bookmarks:** Preset dropdown (*Tesla's Birth*, *Mayan 13.0.0.0.0*, *J2000 Epoch*, *Solstices/Equinoxes*) plus `+ Save Bookmark` persisted in `localStorage`.
 
-## 5. Clever Web Audio Metronome (Sub-Hz to BPM + Wavelengths)
+## 5. Scientific Metronome (*DONE.)
 - [ ] **3rd Timer Tab:** Add `Metronome` alongside `Stopwatch` and `Countdown` in the top-right utility card.
 - [ ] **Precision Audio Scheduler:** Implement a Web Audio API lookahead scheduler (`AudioContext.currentTime`) for drift-free pulse timing down to `0.5 Hz` (`30 BPM`).
 - [ ] **Tap Tempo, ELF Presets & Live Wavelengths:**
